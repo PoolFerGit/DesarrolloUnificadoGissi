@@ -1,0 +1,607 @@
+<section class="usuarios-page">
+
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>
+                Usuarios administrativos
+            </h1>
+
+            <p>
+                Gestiona los usuarios autorizados y sus niveles de acceso.
+            </p>
+
+        </div>
+
+
+@if (
+    permisos.puedeGestionarUsuarios()
+) {
+
+    <button
+        type="button"
+        class="btn-primary"
+        (click)="abrirNuevoUsuario()"
+    >
+        + Nuevo usuario
+    </button>
+
+}
+
+    </div>
+
+
+    <div class="resumen-usuarios">
+
+        <div class="resumen-card">
+
+            <span>
+                Total de usuarios
+            </span>
+
+            <strong>
+                {{ totalUsuarios() }}
+            </strong>
+
+        </div>
+
+
+        <div class="resumen-card">
+
+            <span>
+                Usuarios activos
+            </span>
+
+            <strong>
+                {{ totalActivos() }}
+            </strong>
+
+        </div>
+
+
+        <div class="resumen-card">
+
+            <span>
+                Usuarios inactivos
+            </span>
+
+            <strong>
+                {{ totalInactivos() }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    @if (
+        mostrarFormulario() && permisos.puedeGestionarUsuarios()
+    ) {
+
+        <form
+            class="usuario-form"
+            [formGroup]="formulario"
+            (ngSubmit)="guardarUsuario()"
+        >
+
+            <h2>
+
+                @if (
+                    usuarioEditando()
+                ) {
+
+                    Editar usuario
+
+                } @else {
+
+                    Registrar usuario
+
+                }
+
+            </h2>
+
+
+            <div class="form-grid">
+
+
+                <div class="campo">
+
+                    <label>
+                        Nombre *
+                    </label>
+
+                    <input
+                        type="text"
+                        formControlName="nombre"
+                        placeholder="Nombre del usuario"
+                    >
+
+
+                    @if (
+                        formulario.controls.nombre.touched &&
+                        formulario.controls.nombre.invalid
+                    ) {
+
+                        <small class="error">
+                            Ingrese un nombre válido.
+                        </small>
+
+                    }
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label>
+                        Correo electrónico *
+                    </label>
+
+                    <input
+                        type="email"
+                        formControlName="correo"
+                        placeholder="usuario@correo.com"
+                    >
+
+
+                    @if (
+                        formulario.controls.correo.touched &&
+                        formulario.controls.correo.invalid
+                    ) {
+
+                        <small class="error">
+                            Ingrese un correo electrónico válido.
+                        </small>
+
+                    }
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label>
+                        Rol *
+                    </label>
+
+                    <select
+                        formControlName="rol"
+                    >
+
+                        <option value="">
+                            Seleccione
+                        </option>
+
+                        <option value="ADMIN">
+                            Administrador
+                        </option>
+
+                        <option value="DEVELOPER">
+                            Desarrollador
+                        </option>
+
+                        <option value="EDITOR">
+                            Editor
+                        </option>
+
+                    </select>
+
+
+                    @if (
+                        formulario.controls.rol.touched &&
+                        formulario.controls.rol.invalid
+                    ) {
+
+                        <small class="error">
+                            Seleccione un rol.
+                        </small>
+
+                    }
+
+                </div>
+
+
+                @if (
+                    !usuarioEditando()
+                ) {
+
+                    <div class="campo">
+
+                        <label>
+                            Estado inicial
+                        </label>
+
+
+                        <label class="estado-check">
+
+                            <input
+                                type="checkbox"
+                                formControlName="activo"
+                            >
+
+                            Usuario activo
+
+                        </label>
+
+                    </div>
+
+                }
+
+            </div>
+
+
+            <div class="acciones">
+
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    (click)="cancelarFormulario()"
+                >
+                    Cancelar
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="btn-primary"
+                    [disabled]="
+                        formulario.invalid ||
+                        guardando()
+                    "
+                >
+
+                    @if (
+                        guardando()
+                    ) {
+
+                        Guardando...
+
+                    } @else if (
+                        usuarioEditando()
+                    ) {
+
+                        Guardar cambios
+
+                    } @else {
+
+                        Guardar usuario
+
+                    }
+
+                </button>
+
+            </div>
+
+        </form>
+
+    }
+
+
+    @if (
+        mensajeExito()
+    ) {
+
+        <div class="mensaje exito">
+
+            {{ mensajeExito() }}
+
+        </div>
+
+    }
+
+
+    @if (
+        mensajeError()
+    ) {
+
+        <div class="mensaje error-api">
+
+            {{ mensajeError() }}
+
+        </div>
+
+    }
+
+
+    <div class="usuarios-card">
+
+
+        <div class="usuarios-toolbar">
+
+            <div>
+
+                <h2>
+                    Usuarios registrados
+                </h2>
+
+                <p>
+                    Administra el estado y rol de los usuarios.
+                </p>
+
+            </div>
+
+
+            <div class="buscador">
+
+                <input
+                    type="search"
+                    placeholder="Buscar por nombre o correo..."
+                    [value]="busqueda()"
+                    (input)="buscarUsuarios($event)"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="filtros">
+
+
+            <div class="filtro">
+
+                <label>
+                    Rol
+                </label>
+
+                <select
+                    (change)="actualizarFiltroRol($event)"
+                >
+
+                    <option value="TODOS">
+                        Todos
+                    </option>
+
+                    <option value="ADMIN">
+                        Administrador
+                    </option>
+
+                    <option value="DEVELOPER">
+                        Desarrollador
+                    </option>
+
+                    <option value="EDITOR">
+                        Editor
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="filtro">
+
+                <label>
+                    Estado
+                </label>
+
+                <select
+                    (change)="actualizarFiltroEstado($event)"
+                >
+
+                    <option value="TODOS">
+                        Todos
+                    </option>
+
+                    <option value="ACTIVO">
+                        Activos
+                    </option>
+
+                    <option value="INACTIVO">
+                        Inactivos
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="resultado-filtro">
+
+                Mostrando
+                <strong>
+                    {{ usuariosFiltrados().length }}
+                </strong>
+                usuario(s)
+
+            </div>
+
+        </div>
+
+
+        @if (
+            cargando()
+        ) {
+
+            <div class="mensaje-carga">
+
+                Cargando usuarios...
+
+            </div>
+
+        } @else if (
+            usuariosFiltrados().length === 0
+        ) {
+
+            <div class="mensaje-carga">
+
+                No se encontraron usuarios con los filtros seleccionados.
+
+            </div>
+
+        } @else {
+
+            <div class="tabla-contenedor">
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Nombre
+                            </th>
+
+                            <th>
+                                Correo
+                            </th>
+
+                            <th>
+                                Rol
+                            </th>
+
+                            <th>
+                                Estado
+                            </th>
+
+                            <th>
+                                Acciones
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        @for (
+                            usuario
+                            of usuariosFiltrados();
+                            track usuario.id_usuario
+                        ) {
+
+                            <tr>
+
+
+                                <td>
+
+                                    <strong>
+                                        {{ usuario.nombre }}
+                                    </strong>
+
+                                </td>
+
+
+                                <td>
+
+                                    {{ usuario.correo }}
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="rol">
+
+                                        {{ nombreRol(usuario.rol) }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+
+                                    @if (
+                                        usuario.activo
+                                    ) {
+
+                                        <span class="estado activo">
+
+                                            Activo
+
+                                        </span>
+
+                                    } @else {
+
+                                        <span class="estado inactivo">
+
+                                            Inactivo
+
+                                        </span>
+
+                                    }
+
+                                </td>
+
+
+                                <td class="acciones-tabla">
+
+                                @if (
+                                    permisos.puedeGestionarUsuarios()
+                                ) {
+
+                                    <button
+                                        type="button"
+                                        class="btn-editar"
+                                        (click)="editarUsuario(usuario)"
+                                    >
+                                        Editar
+                                    </button>
+
+
+                                    <button
+                                        type="button"
+                                        class="btn-estado"
+                                        [disabled]="
+                                            usuarioCambiandoEstado() ===
+                                            usuario.id_usuario
+                                        "
+                                        (click)="cambiarEstado(usuario)"
+                                    >
+
+                                        @if (
+                                            usuarioCambiandoEstado() ===
+                                            usuario.id_usuario
+                                        ) {
+
+                                            Procesando...
+
+                                        } @else if (
+                                            usuario.activo
+                                        ) {
+
+                                            Desactivar
+
+                                        } @else {
+
+                                            Activar
+
+                                        }
+
+                                    </button>
+
+                                } @else {
+
+                                    <span class="solo-consulta">
+                                        Solo consulta
+                                    </span>
+
+                                }
+
+
+                            </td>
+
+                            </tr>
+
+                        }
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        }
+
+    </div>
+
+</section>

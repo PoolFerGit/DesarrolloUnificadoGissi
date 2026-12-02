@@ -1,0 +1,907 @@
+<section class="producto-form">
+
+    <!-- ========================================= -->
+    <!-- ENCABEZADO -->
+    <!-- ========================================= -->
+
+    <div class="page-header">
+
+        <div>
+            <h1>Registrar producto</h1>
+
+            <p>
+                Ingresa la información del nuevo producto.
+            </p>
+        </div>
+
+        <a
+            routerLink="/productos"
+            class="btn-secondary"
+        >
+            Volver
+        </a>
+
+    </div>
+
+<div class="importacion-card">
+
+    <div class="importacion-header">
+
+        <div>
+
+            <h2>
+                Carga masiva desde Excel
+            </h2>
+
+            <p>
+                Selecciona un archivo Excel para registrar varios productos.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="importacion-contenido">
+
+        <input
+            id="archivoExcel"
+            type="file"
+            accept=".xlsx,.xls"
+            (change)="seleccionarArchivoExcel($event)"
+        >
+
+        @if (archivoExcel()) {
+
+            <div class="archivo-seleccionado">
+
+                <span>
+                    Archivo seleccionado:
+                </span>
+
+                <strong>
+                    {{ archivoExcel()?.name }}
+                </strong>
+
+            </div>
+
+        }
+
+        <button
+            type="button"
+            class="btn-primary"
+            [disabled]="
+                !archivoExcel() ||
+                revisandoArchivo()
+            "
+            (click)="revisarEImportar()"
+        >
+
+            @if (revisandoArchivo()) {
+
+                Revisando...
+
+            } @else {
+
+                Revisar e importar
+
+            }
+
+        </button>
+
+    </div>
+
+</div>
+@if (revisandoArchivo()) {
+
+    <div class="mensaje-importacion revisando">
+
+        <strong>
+            Revisando archivo...
+        </strong>
+
+        <span>
+            Estamos validando la información antes de realizar la importación.
+        </span>
+
+    </div>
+
+}
+
+@if (
+    categoriasFaltantes().length > 0
+) {
+
+    <div class="mensaje-importacion advertencia">
+
+        <h3>
+            Categorías faltantes
+        </h3>
+
+        <p>
+            El archivo contiene categorías que todavía no están registradas.
+        </p>
+
+        <div class="lista-categorias">
+
+            @for (
+                categoria
+                of categoriasFaltantes();
+                track categoria
+            ) {
+
+                <span class="categoria-faltante">
+                    {{ categoria }}
+                </span>
+
+            }
+
+        </div>
+
+        <button
+            type="button"
+            class="btn-primary"
+            (click)="irACategoriasFaltantes()"
+        >
+            Insertar categorías
+        </button>
+
+    </div>
+
+}
+
+@if (
+    resultadoImportacion()?.errores?.length
+) {
+
+    <div class="resultado-errores">
+
+        <h3>
+            Observaciones del archivo
+        </h3>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Fila</th>
+                    <th>Campo</th>
+                    <th>Descripción</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @for (
+                    error
+                    of resultadoImportacion()?.errores ?? [];
+                    track $index
+                ) {
+
+                    <tr>
+
+                        <td>
+                            {{ error.fila }}
+                        </td>
+
+                        <td>
+                            {{ error.campo || '-' }}
+                        </td>
+
+                        <td>
+                            {{ error.mensaje }}
+                        </td>
+
+                    </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+}
+
+@if (
+    resultadoImportacion()?.completo
+) {
+
+    <div class="resultado-importacion">
+
+        <h3>
+            Importación completada
+        </h3>
+
+        <div class="resumen-importacion">
+
+            <div>
+
+                <span>
+                    Procesados
+                </span>
+
+                <strong>
+                    {{ resultadoImportacion()?.total || 0 }}
+                </strong>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Importados
+                </span>
+
+                <strong>
+                    {{ resultadoImportacion()?.importados || 0 }}
+                </strong>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Duplicados
+                </span>
+
+                <strong>
+                    {{ resultadoImportacion()?.duplicados || 0 }}
+                </strong>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Fallidos
+                </span>
+
+                <strong>
+                    {{ resultadoImportacion()?.fallidos || 0 }}
+                </strong>
+
+            </div>
+
+        </div>
+
+        <a
+            routerLink="/productos"
+            class="btn-primary"
+        >
+            Ver productos
+        </a>
+
+    </div>
+
+}
+
+@if (
+    errorImportacion() &&
+    categoriasFaltantes().length === 0
+) {
+
+    <div class="mensaje error-api">
+
+        {{ errorImportacion() }}
+
+    </div>
+
+}
+    <!-- ========================================= -->
+    <!-- FORMULARIO PRINCIPAL -->
+    <!-- ========================================= -->
+
+    <div class="separador-registro">
+
+    <span>
+        O registra un producto manualmente
+    </span>
+
+</div>
+
+    <form
+        [formGroup]="formulario"
+        (ngSubmit)="registrarProducto()"
+        class="form-card"
+    >
+
+        <div class="form-grid">
+
+
+            <!-- ================================= -->
+            <!-- TIPO DE PRODUCTO -->
+            <!-- ================================= -->
+
+            <div class="campo">
+
+                <label>
+                    Tipo de producto *
+                </label>
+
+                <select formControlName="tipo_producto">
+
+                    <option value="">
+                        Seleccione
+                    </option>
+
+                    <option value="PRENDA">
+                        Prenda
+                    </option>
+
+                    <option value="TELA">
+                        Tela
+                    </option>
+
+                </select>
+
+                @if (
+                    formulario.controls.tipo_producto.touched &&
+                    formulario.controls.tipo_producto.invalid
+                ) {
+
+                    <small class="error">
+                        Seleccione un tipo de producto.
+                    </small>
+
+                }
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- NOMBRE -->
+            <!-- ================================= -->
+
+            <div class="campo">
+
+                <label>
+                    Nombre *
+                </label>
+
+                <input
+                    type="text"
+                    formControlName="nombre"
+                    placeholder="Nombre del producto"
+                >
+
+                @if (
+                    formulario.controls.nombre.touched &&
+                    formulario.controls.nombre.invalid
+                ) {
+
+                    <small class="error">
+                        Ingrese un nombre válido.
+                    </small>
+
+                }
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- PRECIO -->
+            <!-- ================================= -->
+
+            <div class="campo">
+
+                <label>
+                    Precio *
+                </label>
+
+                <input
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    formControlName="precio"
+                    placeholder="0.00"
+                >
+
+                @if (
+                    formulario.controls.precio.touched &&
+                    formulario.controls.precio.invalid
+                ) {
+
+                    <small class="error">
+                        El precio debe ser mayor que cero.
+                    </small>
+
+                }
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- CATEGORÍA -->
+            <!-- ================================= -->
+
+            <div class="campo">
+
+                <label>
+                    Categoría *
+                </label>
+
+                @if (cargandoCategorias()) {
+
+                    <p>
+                        Cargando categorías...
+                    </p>
+
+                } @else {
+
+                    <select formControlName="categoria_id">
+
+                        <option value="">
+                            Seleccione una categoría
+                        </option>
+
+                        @for (
+                            categoria of categorias();
+                            track categoria.categoria_id
+                        ) {
+
+                            <option [value]="categoria.categoria_id">
+                                {{ categoria.categoria_nombre }}
+                            </option>
+
+                        }
+
+                    </select>
+
+                }
+
+
+                @if (
+                    formulario.controls.categoria_id.touched &&
+                    formulario.controls.categoria_id.invalid
+                ) {
+
+                    <small class="error">
+                        Seleccione una categoría.
+                    </small>
+
+                }
+
+
+                @if (errorCategorias()) {
+
+                    <small class="error">
+                        {{ errorCategorias() }}
+                    </small>
+
+                }
+
+
+                <!-- ================================= -->
+                <!-- BOTÓN NUEVA CATEGORÍA -->
+                <!-- ================================= -->
+
+                <button
+                    type="button"
+                    class="btn-link"
+                    (click)="alternarNuevaCategoria()"
+                >
+                    + Agregar nueva categoría
+                </button>
+
+
+                @if (mensajeCategoria()) {
+
+                    <small class="mensaje-categoria">
+                        {{ mensajeCategoria() }}
+                    </small>
+
+                }
+
+
+                <!-- ================================= -->
+                <!-- FORMULARIO NUEVA CATEGORÍA -->
+                <!-- ================================= -->
+
+                @if (mostrarNuevaCategoria()) {
+
+                    <div
+                        class="nueva-categoria"
+                        [formGroup]="formularioCategoria"
+                    >
+
+                        <h3>
+                            Nueva categoría
+                        </h3>
+
+
+                        <!-- NOMBRE CATEGORÍA -->
+
+                        <div class="campo">
+
+                            <label>
+                                Nombre *
+                            </label>
+
+                            <input
+                                type="text"
+                                formControlName="nombre"
+                                placeholder="Nombre de la categoría"
+                            >
+
+                            @if (
+                                formularioCategoria.controls.nombre.touched &&
+                                formularioCategoria.controls.nombre.invalid
+                            ) {
+
+                                <small class="error">
+                                    Ingrese un nombre válido.
+                                </small>
+
+                            }
+
+                        </div>
+
+
+                        <!-- DESCRIPCIÓN CATEGORÍA -->
+
+                        <div class="campo">
+
+                            <label>
+                                Descripción
+                            </label>
+
+                            <textarea
+                                rows="3"
+                                formControlName="descripcion"
+                                placeholder="Descripción de la categoría"
+                            ></textarea>
+
+                        </div>
+
+
+                        <!-- ERROR NUEVA CATEGORÍA -->
+
+                        @if (errorNuevaCategoria()) {
+
+                            <small class="error">
+                                {{ errorNuevaCategoria() }}
+                            </small>
+
+                        }
+
+
+                        <!-- BOTONES NUEVA CATEGORÍA -->
+
+                        <div class="acciones-categoria">
+
+                            <button
+                                type="button"
+                                class="btn-secondary"
+                                (click)="alternarNuevaCategoria()"
+                            >
+                                Cancelar
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn-primary"
+                                [disabled]="
+                                    formularioCategoria.invalid ||
+                                    guardandoCategoria()
+                                "
+                                (click)="guardarCategoria()"
+                            >
+
+                                @if (guardandoCategoria()) {
+
+                                    Guardando...
+
+                                } @else {
+
+                                    Guardar categoría
+
+                                }
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                }
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- COLOR -->
+            <!-- ================================= -->
+
+            <div class="campo">
+
+                <label>
+                    Color
+                </label>
+
+                <input
+                    type="text"
+                    formControlName="color"
+                    placeholder="Ej. Azul"
+                >
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- TALLA / TAMAÑO -->
+            <!-- ================================= -->
+
+            <div class="campo">
+
+                <label>
+                    Talla / tamaño
+                </label>
+
+                <input
+                    type="text"
+                    formControlName="talla_tamano"
+                    placeholder="Ej. M o 20m x 2m"
+                >
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- DESCRIPCIÓN DEL PRODUCTO -->
+            <!-- ================================= -->
+
+            <div class="campo campo-completo">
+
+                <label>
+                    Descripción
+                </label>
+
+                <textarea
+                    rows="4"
+                    formControlName="descripcion"
+                    placeholder="Descripción del producto"
+                ></textarea>
+
+                @if (
+                    formulario.controls.descripcion.touched &&
+                    formulario.controls.descripcion.invalid
+                ) {
+
+                    <small class="error">
+                        La descripción no puede superar los 300 caracteres.
+                    </small>
+
+                }
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- PRODUCTO DESTACADO -->
+            <!-- ================================= -->
+
+            <div class="campo-check campo-completo">
+
+                <input
+                    id="destacado"
+                    type="checkbox"
+                    formControlName="producto_destacado"
+                >
+
+                <label for="destacado">
+                    Mostrar como producto destacado
+                </label>
+
+            </div>
+
+
+        </div>
+
+        <div class="imagenes-card">
+
+    <h3>
+        Imágenes del producto
+    </h3>
+
+    <p>
+        Puedes subir varias imágenes o tomar una fotografía.
+    </p>
+
+
+    <div class="acciones-imagen">
+
+        <label
+            for="imagenesProducto"
+            class="btn-secondary"
+        >
+            Subir imágenes
+        </label>
+
+        <input
+            id="imagenesProducto"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            hidden
+            (change)="seleccionarImagenes($event)"
+        >
+
+
+        <label
+            for="fotoProducto"
+            class="btn-secondary"
+        >
+            Tomar foto
+        </label>
+
+        <input
+            id="fotoProducto"
+            type="file"
+            accept="image/*"
+            capture="environment"
+            hidden
+            (change)="seleccionarImagenes($event)"
+        >
+
+    </div>
+
+
+    @if (errorImagenes()) {
+
+        <small class="error">
+            {{ errorImagenes() }}
+        </small>
+
+    }
+
+
+    @if (
+        imagenesSeleccionadas().length > 0
+    ) {
+
+        <div class="galeria-imagenes">
+
+            @for (
+                imagen
+                of imagenesSeleccionadas();
+                track imagen.url;
+                let i = $index
+            ) {
+
+                <div class="imagen-item">
+
+                    <img
+                        [src]="imagen.url"
+                        alt="Vista previa"
+                    >
+
+                    <button
+                        type="button"
+                        class="btn-eliminar-imagen"
+                        (click)="eliminarImagenSeleccionada(i)"
+                    >
+                        Eliminar
+                    </button>
+
+                </div>
+
+            }
+
+        </div>
+
+    }
+
+</div>
+        <!-- ===================================== -->
+         <!-- ESTADO DEL PRODUCTO -->
+        <!-- ===================================== -->
+         <div class="estado-producto campo-completo">
+
+        <div class="estado-info">
+
+           <span class="estado-label">
+                Estado inicial:
+            </span>
+
+            @if (
+                formulario.controls.activo.value
+            ) {
+
+                <span class="estado-texto activo">
+                    Activo
+                </span>
+
+            } @else {
+
+                <span class="estado-texto inactivo">
+                    Inactivo
+                </span>
+
+            }   
+
+        </div>
+
+
+       <label class="switch">
+
+         <input
+                type="checkbox"
+                formControlName="activo"
+           >
+
+           <span class="slider"></span>
+
+     </label>
+
+    </div>
+
+        <!-- ===================================== -->
+        <!-- MENSAJE DE ÉXITO -->
+        <!-- ===================================== -->
+
+        @if (mensajeExito()) {
+
+            <div class="mensaje exito">
+                {{ mensajeExito() }}
+            </div>
+
+        }
+
+
+        <!-- ===================================== -->
+        <!-- MENSAJE DE ERROR -->
+        <!-- ===================================== -->
+
+        @if (mensajeError()) {
+
+            <div class="mensaje error-api">
+                {{ mensajeError() }}
+            </div>
+
+        }
+
+
+        <!-- ===================================== -->
+        <!-- BOTONES PRINCIPALES -->
+        <!-- ===================================== -->
+
+        <div class="acciones">
+
+            <a
+                routerLink="/productos"
+                class="btn-secondary"
+            >
+                Cancelar
+            </a>
+
+
+            <button
+                type="submit"
+                class="btn-primary"
+                [disabled]="
+                    formulario.invalid ||
+                    guardando()
+                "
+            >
+
+                @if (guardando()) {
+
+                    Guardando...
+
+                } @else {
+
+                    Guardar producto
+
+                }
+
+            </button>
+
+        </div>
+
+
+    </form>
+
+</section>

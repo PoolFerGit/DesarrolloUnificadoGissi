@@ -1,0 +1,271 @@
+@if (cargando()) {
+
+    <div class="mensaje">
+        Cargando productos...
+    </div>
+
+}
+
+
+@if (error()) {
+
+    <div class="mensaje error">
+        {{ error() }}
+    </div>
+
+}
+
+<div class="productos-header">
+
+    <div>
+
+        <h1>
+            Productos
+        </h1>
+
+        <p>
+            Administración del catálogo
+            de productos.
+        </p>
+
+    </div>
+
+
+    <a
+        routerLink="/productos/nuevo"
+        class="btn-primary"
+    >
+        + Nuevo producto
+    </a>
+
+</div>
+
+@if (
+    !cargando() &&
+    cantidadProductosSinImagen() > 0
+) {
+
+    <div class="aviso-imagenes">
+
+        <div>
+
+            <strong>
+                ⚠ Hay productos sin imágenes
+            </strong>
+
+            <span>
+
+                {{ cantidadProductosSinImagen() }}
+
+                @if (
+                    cantidadProductosSinImagen() === 1
+                ) {
+
+                    producto todavía no tiene imágenes asociadas.
+
+                } @else {
+
+                    productos todavía no tienen imágenes asociadas.
+
+                }
+
+            </span>
+
+        </div>
+
+    </div>
+
+}
+
+<div class="buscador-productos">
+
+    <input
+        type="text"
+        placeholder="Buscar por nombre..."
+        [value]="busqueda()"
+        (input)="actualizarBusqueda($event)"
+        (keyup.enter)="buscarProductos()"
+    >
+
+
+    <button
+        type="button"
+        class="btn-buscar"
+        (click)="buscarProductos()"
+    >
+        Buscar
+    </button>
+
+
+    @if (busqueda()) {
+
+        <button
+            type="button"
+            class="btn-limpiar"
+            (click)="limpiarBusqueda()"
+        >
+            Limpiar
+        </button>
+
+    }
+
+</div>
+
+@if (mensajeExito()) {
+
+    <div class="mensaje exito">
+
+        {{ mensajeExito() }}
+
+    </div>
+
+}
+
+
+@if (mensajeError()) {
+
+    <div class="mensaje error-api">
+
+        {{ mensajeError() }}
+
+    </div>
+
+}
+
+
+@if (!cargando() && !error()) {
+
+    <div class="table-card">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Producto</th>
+                    <th>Tipo</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+                    <th>Destacado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+    @for (
+        producto of productos();
+        track producto.id_producto
+    ) {
+
+        <tr [class.fila-sin-imagen]="producto.cantidad_imagenes === 0">
+
+            <td>
+                {{ producto.id_producto }}
+            </td>
+
+            <td>
+                {{ producto.nombre }}
+            </td>
+
+            <td>
+                {{ producto.tipo_producto }}
+            </td>
+
+            <td>
+                {{ producto.categoria_nombre || 'Sin categoría' }}
+            </td>
+
+            <td>
+                ${{ producto.precio }}
+            </td>
+
+            <td>
+
+                @if (producto.activo) {
+
+                    <span class="activo">
+                        Activo
+                    </span>
+
+                } @else {
+
+                    <span class="inactivo">
+                        Inactivo
+                    </span>
+
+                }
+
+            </td>
+
+            <td>
+
+                @if (producto.producto_destacado) {
+                    Sí
+                } @else {
+                    No
+                }
+
+            </td>
+
+            <td class="acciones-tabla">
+
+                <a
+                    [routerLink]="[
+                        '/productos',
+                        producto.id_producto,
+                        'editar'
+                    ]"
+                    class="btn-editar"
+                >
+                    Editar
+                </a>
+
+                    @if (permisos.puedeEliminarProductos()) {
+                <button
+                    type="button"
+                    class="btn-eliminar"
+                    [disabled]="
+                        productoEliminando() ===
+                        producto.id_producto
+                    "
+                    (click)="eliminarProducto(producto)"
+                >
+
+                    @if (
+                        productoEliminando() ===
+                        producto.id_producto
+                    ) {
+                        Eliminando...
+                    } @else {
+                        Eliminar
+                    }
+
+                </button>
+            }
+
+            </td>
+
+        </tr>
+
+    } @empty {
+
+        <tr>
+            <td
+                colspan="8"
+                class="sin-resultados"
+            >
+                No se encontraron productos.
+            </td>
+        </tr>
+
+    }
+
+</tbody>
+
+        </table>
+
+    </div>
+
+}

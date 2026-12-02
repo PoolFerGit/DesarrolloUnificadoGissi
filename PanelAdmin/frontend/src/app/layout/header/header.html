@@ -1,0 +1,51 @@
+<header class="header">
+
+
+    <div>
+
+        <h2>
+            Panel Administrativo
+        </h2>
+
+        <p>
+            Gestión de la plataforma Los Pastos
+        </p>
+
+    </div>
+
+
+    <div class="user">
+
+
+        <div class="avatar">
+
+            {{ inicialUsuario() }}
+
+        </div>
+
+
+        <div>
+
+            <strong>
+
+                {{
+                    authService
+                        .usuarioActual()
+                        ?.nombre
+                }}
+
+            </strong>
+
+            <span>
+
+                {{ nombreRol() }}
+
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+</header>

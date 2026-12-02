@@ -1,0 +1,82 @@
+<div class="login-page">
+
+
+    <div class="login-card">
+
+
+        <div class="logo">
+
+            LP
+
+        </div>
+
+
+        <h1>
+
+            Los Pastos
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Panel Administrativo
+
+        </p>
+
+
+        <p class="descripcion">
+
+            Inicia sesión con una cuenta
+            autorizada para acceder al
+            módulo administrativo.
+
+        </p>
+
+
+        <div
+            #googleButton
+            class="google-button"
+        >
+        </div>
+
+
+        @if (
+            cargando()
+        ) {
+
+            <div class="mensaje-carga">
+
+                Validando usuario...
+
+            </div>
+
+        }
+
+
+        @if (
+            mensajeError()
+        ) {
+
+            <div class="mensaje-error">
+
+                {{ mensajeError() }}
+
+            </div>
+
+        }
+
+
+        <div class="acceso-info">
+
+            Solo los usuarios previamente
+            autorizados pueden acceder al
+            sistema.
+
+        </div>
+
+
+    </div>
+
+
+</div>
