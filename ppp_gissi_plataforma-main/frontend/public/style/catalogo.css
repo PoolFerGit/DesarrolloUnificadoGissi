@@ -1,0 +1,344 @@
+/* ============================================================
+   GISSI — catalogo.css  ·  Se carga SOLO en catalogo.html
+   ============================================================ */
+
+/* ============================================================
+   TOOLBAR — buscador + filtros + limpiar + contador
+   ============================================================ */
+.catalog-toolbar {
+  max-width: var(--container);
+  margin: 0 auto 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- BUSCADOR ---------- */
+.catalog-search {
+  position: relative;
+  flex: 1 1 300px;
+  max-width: 460px;
+  display: flex;
+  align-items: center;
+}
+
+.catalog-search > .fa-magnifying-glass {
+  position: absolute;
+  left: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+.catalog-search:focus-within > .fa-magnifying-glass {
+  color: var(--accent);
+}
+
+.catalog-search__input {
+  width: 100%;
+  padding: 11px 42px 11px 40px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--fg);
+  transition: var(--transition);
+}
+.catalog-search__input::placeholder {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.catalog-search__input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--bg-3);
+  /* Fallback si color-mix no está soportado */
+  box-shadow: 0 0 0 3px rgba(255, 122, 31, 0.15);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+/* Quitar la "x" nativa del input[type="search"] en WebKit */
+.catalog-search__input::-webkit-search-decoration,
+.catalog-search__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.catalog-search__clear {
+  position: absolute;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 12px;
+  transition: var(--transition);
+}
+.catalog-search__clear:hover {
+  background: var(--bg-3);
+  color: var(--accent);
+}
+.catalog-search__clear[hidden] {
+  display: none !important;
+}
+
+/* ---------- FILTROS POR CATEGORÍA ---------- */
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: var(--transition);
+  background: transparent;
+}
+.filter:hover {
+  color: var(--fg);
+  border-color: var(--fg-2);
+}
+.filter.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0a0a0a;
+  font-weight: 700;
+}
+
+/* ---------- BOTÓN LIMPIAR FILTROS ---------- */
+.catalog-limpiar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  transition: var(--transition);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.catalog-limpiar:hover {
+  background: var(--accent);
+  color: #0a0a0a;
+}
+.catalog-limpiar[hidden] {
+  display: none !important;
+}
+
+/* ---------- CONTADOR DE RESULTADOS ---------- */
+#catalogCount {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- FIX: separar badge y categoría ---------- */
+.catalog-item .product-card__badge {
+  top: 14px;
+  left: 14px;
+}
+.catalog-item .product-card__badge + .catalog-image > span,
+.catalog-item .product-card__badge ~ .catalog-image > span {
+  top: 52px;
+}
+
+/* ---------- ESTADOS DEL CATÁLOGO ---------- */
+.catalogo__estado {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.catalogo__cargando,
+.catalogo__error,
+.catalogo__mensaje {
+  padding: 60px 24px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.catalogo__cargando i,
+.catalogo__error i,
+.catalogo__mensaje i {
+  font-size: 2.4rem;
+  display: block;
+}
+.catalogo__cargando {
+  background: var(--bg-2);
+  border: 1px dashed var(--line);
+}
+.catalogo__cargando i {
+  color: var(--accent);
+}
+.catalogo__error {
+  background: rgba(230, 57, 70, 0.08);
+  border: 1px solid rgba(230, 57, 70, 0.4);
+  color: #ff8a8a;
+}
+.catalogo__error i {
+  color: #ff8a8a;
+}
+.catalogo__reintentar {
+  margin-top: 8px;
+  border-color: #ff8a8a;
+  color: #ff8a8a;
+}
+.catalogo__reintentar:hover {
+  background: #ff8a8a;
+  color: #0a0a0a;
+  border-color: #ff8a8a;
+}
+.catalogo__mensaje {
+  background: var(--bg-2);
+  border: 1px dashed var(--line);
+}
+.catalogo__mensaje i {
+  color: var(--muted);
+}
+.catalogo__mensaje-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  opacity: 0.75;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.catalogo__mensaje .catalogo__reintentar {
+  margin-top: 12px;
+}
+
+/* ============================================================
+   RESPONSIVE — solo lo específico del catálogo
+   (.section-heading se controla en styles.css)
+   ============================================================ */
+@media (max-width: 900px) {
+
+  .catalog-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+  }
+
+  .catalog-search {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+  }
+
+  .filter-group {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .filter {
+    padding: 8px 14px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .catalog-limpiar {
+    align-self: flex-start;
+    padding: 8px 14px;
+    font-size: 9px;
+  }
+
+  #catalogCount {
+    text-align: right;
+    align-self: flex-end;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+}
+
+/* ---------- Móvil pequeño (consolidado) ---------- */
+@media (max-width: 560px) {
+
+  .catalog-toolbar {
+    gap: 10px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+  }
+
+  .filter {
+    padding: 7px 12px;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .catalog-search__input {
+    padding: 10px 38px 10px 36px;
+    font-size: 0.85rem;
+  }
+  .catalog-search__input::placeholder {
+    font-size: 10px;
+    letter-spacing: 0.8px;
+  }
+
+  #catalogCount {
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 4px 8px;
+    background: var(--bg-2);
+    border-radius: 999px;
+  }
+}
+
+/* ============================================================
+   Aviso de validación del buscador
+   ============================================================ */
+.catalog-search__aviso {
+  margin: 6px 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ff8a8a;
+  animation: fadeUp 0.25s ease;
+}
+.catalog-search__aviso[hidden] {
+  display: none !important;
+}
+
+.catalog-search__input[aria-invalid="true"] {
+  border-color: #ff5a5a;
+  box-shadow: 0 0 0 3px rgba(255, 90, 90, 0.15);
+}
+
+/* Fallback defensivo: si catalogo.html no cargara inicio.css,
+   el aviso igual se anima (no colisiona si ya existe) */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,394 @@
+/* ============================================================
+   GISSI — nosotros.css  ·  Se carga SOLO en nosotros.html
+   ============================================================ */
+
+/* ---------- HERO PRESENTACIÓN ---------- */
+.about-hero {
+  text-align: center;
+  padding: 90px 24px 60px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.about-hero .eyebrow {
+  justify-content: center;
+}
+.about-hero h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  margin-bottom: 24px;
+}
+.about-hero h2 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 500;
+}
+.about-hero .lead {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--fg-2);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+/* ---------- HISTORIA + STATS ---------- */
+.story {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 100px 40px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: start;
+}
+.story h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 18px 0 22px;
+}
+.story h2 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 500;
+}
+.story p {
+  color: var(--fg-2);
+  font-size: 0.98rem;
+  line-height: 1.85;
+  margin: 0 0 16px;
+  max-width: 520px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.stat-card {
+  background: var(--bg-2);
+  border-left: 4px solid var(--accent);
+  padding: 28px 22px;
+  border-radius: 4px;
+  transition: var(--transition);
+}
+.stat-card:hover { transform: translateY(-4px); }
+.stat-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--accent);
+  line-height: 1;
+}
+.stat-card span {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+/* ---------- VALORES ---------- */
+.values {
+  padding: 100px 40px 120px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.values .section-heading {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 35px;
+  flex-direction: row;
+  align-items: flex-end;
+}
+.value-grid {
+  max-width: var(--container);
+  margin: 45px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.value-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  padding: 34px 26px;
+  border-radius: 6px;
+  transition: var(--transition);
+}
+.value-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+.value-card .icon {
+  font-size: 26px;
+  display: block;
+  margin-bottom: 18px;
+}
+.value-card h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--fg);
+  margin: 0 0 10px;
+}
+.value-card p {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- MISIÓN / VISIÓN ---------- */
+.mv-section {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 120px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.mv-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #1a1a1a 0%, #0d0d0d 100%);
+  border: 1px solid var(--line);
+}
+.mv-media__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 8rem;
+  color: var(--accent);
+  opacity: 0.35;
+}
+.mv-tag {
+  position: absolute;
+  z-index: 2;
+  bottom: 30px;
+  left: 0;
+  background: var(--accent);
+  color: #0a0a0a;
+  padding: 16px 22px 16px 30px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  line-height: 1.7;
+}
+.mv-tag b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.mv-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.mv-copy h2 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 500;
+}
+.mv-copy > p:not(.eyebrow) {
+  color: var(--fg-2);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin: 0 0 20px;
+  max-width: 480px;
+}
+.mv-copy strong { color: #fff; }
+
+/* ---------- STEPS (de la misión y visión) ---------- */
+.steps {
+  display: flex;
+  flex-direction: column;
+  margin-top: 30px;
+}
+.steps > div {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.steps > div:last-child { border-bottom: 1px solid var(--line); }
+.steps > div > b {
+  flex-shrink: 0;
+  width: 44px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--accent);
+  line-height: 1;
+}
+.steps > div > div > strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  color: var(--fg);
+}
+.steps > div > div > span {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ---------- MAPA ---------- */
+.map-section {
+  padding: 100px 40px 60px;
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+}
+.map-section h2 {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 14px 0 40px;
+}
+.map-section h2 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 500;
+}
+.map-wrap {
+  max-width: var(--container);
+  margin: 0 auto;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.map-wrap iframe {
+  width: 100%;
+  height: 440px;
+  display: block;
+  border: 0;
+  filter: grayscale(0.25) contrast(1.05);
+}
+.map-badge {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 2;
+  background: var(--accent);
+  color: #0a0a0a;
+  padding: 14px 18px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  max-width: 210px;
+  line-height: 1.6;
+}
+.map-badge b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* ---------- CONTACTO CARDS ---------- */
+.contact-cards {
+  padding: 60px 40px 120px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  background: var(--bg-2);
+}
+.contact-cards .card {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 45px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.contact-cards h3 {
+  color: var(--fg);
+  margin-bottom: 15px;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.contact-cards p {
+  color: var(--muted);
+  margin-bottom: 30px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+.contact-cards .info-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-top: 16px;
+}
+
+/* ---------- RESPONSIVE NOSOTROS ---------- */
+@media (max-width: 1100px) {
+  .value-grid  { grid-template-columns: repeat(2, 1fr); }
+  .story       { grid-template-columns: 1fr; gap: 40px; padding: 80px 40px; }
+  .mv-section  { grid-template-columns: 1fr; gap: 40px; padding: 100px 40px; }
+  .mv-media    { max-width: 480px; margin: 0 auto; width: 100%; }
+}
+
+@media (max-width: 900px) {
+  .about-hero  { padding: 70px 24px 40px; }
+  .story       { padding: 70px 24px; }
+  .values      { padding: 80px 24px 100px; }
+  .values .section-heading { flex-direction: column; align-items: flex-start; }
+  .map-section { padding: 80px 24px 40px; }
+  .contact-cards { padding: 40px 24px 80px; }
+  .contact-cards .card { padding: 32px 24px; }
+  .map-wrap iframe { height: 340px; }
+}
+
+/* ---------- Móvil pequeño (consolidado) ---------- */
+@media (max-width: 560px) {
+  .value-grid  { grid-template-columns: 1fr; }
+  .stat-grid   { grid-template-columns: 1fr; }
+  .mv-tag      { font-size: 9px; padding: 12px 16px; }
+  .contact-cards .card { padding: 28px 20px; }
+
+  .steps > div { gap: 16px; }
+  .steps > div > b { width: 36px; font-size: 1.3rem; }
+}
+
+/* ---------- Accesibilidad: sin transiciones en prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .stat-card,
+  .value-card {
+    transition: none;
+  }
+  .stat-card:hover,
+  .value-card:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detalle del producto | GISSI | Textiles Los Pastos">
+  <title>Detalle | GISSI | Textiles Los Pastos</title>
+
+  <script src="public/script/temas.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="public/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="public/style/styles.css">
+  <link rel="stylesheet" href="public/style/carrito.css">
+  <link rel="stylesheet" href="public/style/producto.css">
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <!-- ═══ CABECERA ═══ -->
+  <header class="site-header">
+    <a class="brand" href="inicio.html">
+      <img class="brand__mark" src="public/uploads/logo.jpg" alt="Logo GISSI" width="56" height="56">
+      <span><b>GISSI</b><br>TEXTILES LOS PASTOS</span>
+    </a>
+
+    <button class="menu-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="nav-menu">
+      <a href="inicio.html">Inicio</a>
+      <a class="active" href="catalogo.html">Catálogo</a>
+      <a href="proceso.html">Proceso</a>
+      <a href="nosotros.html">Nosotros</a>
+    </nav>
+
+    <!-- Placeholder que reserva el espacio del carrito -->
+    <span class="carrito-slot" aria-hidden="true"></span>
+  </header>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="inner-main">
+    <!-- Estado: cargando / error / vacío -->
+    <div id="detalle-estado" class="detalle__estado"></div>
+
+    <!-- Contenedor del detalle (oculto hasta cargar) -->
+    <section class="detalle" id="detalle" hidden>
+
+      <!-- Breadcrumb -->
+      <nav class="detalle__breadcrumb" aria-label="Ruta de navegación">
+        <a href="inicio.html">Inicio</a>
+        <span>›</span>
+        <a href="catalogo.html">Catálogo</a>
+        <span>›</span>
+        <span class="detalle__breadcrumb-current" id="bc-nombre">…</span>
+      </nav>
+
+      <div class="detalle__grid">
+
+        <!-- ── GALERÍA / CARRUSEL ── -->
+        <div class="detalle__gallery">
+            <div class="detalle__carousel" id="detalle-carousel">
+                <div class="detalle__badge" id="detalle-badge" hidden>⭐ Diseño destacado</div>
+
+                <!-- Contador 1 / N -->
+                <div class="detalle__counter" id="detalle-counter" hidden>1 / 1</div>
+
+                <!-- Flecha izquierda -->
+                <button type="button"
+                        class="detalle__nav detalle__nav--prev"
+                        id="detalle-prev"
+                        aria-label="Imagen anterior"
+                        hidden>
+                <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <!-- Ventana deslizante -->
+                <div class="detalle__slides" id="detalle-slides">
+                <img id="detalle-img-principal" src="" alt="" loading="eager">
+                </div>
+
+                <!-- Flecha derecha -->
+                <button type="button"
+                        class="detalle__nav detalle__nav--next"
+                        id="detalle-next"
+                        aria-label="Imagen siguiente"
+                        hidden>
+                <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <!-- Indicadores (puntos) -->
+                <div class="detalle__dots" id="detalle-dots" hidden></div>
+            </div>
+
+            <!-- Miniaturas con flechas -->
+            <div class="detalle__thumbs-wrap" id="detalle-thumbs-wrap" hidden>
+                <button type="button"
+                        class="detalle__thumbs-nav detalle__thumbs-nav--prev"
+                        id="detalle-thumbs-prev"
+                        aria-label="Miniaturas anteriores"
+                        hidden>
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <div class="detalle__thumbs" id="detalle-thumbs"></div>
+
+                <button type="button"
+                        class="detalle__thumbs-nav detalle__thumbs-nav--next"
+                        id="detalle-thumbs-next"
+                        aria-label="Miniaturas siguientes"
+                        hidden>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ── INFORMACIÓN ── -->
+        <div class="detalle__info">
+          <p class="detalle__categoria" id="detalle-categoria">Categoría</p>
+          <h1 class="detalle__titulo" id="detalle-nombre">…</h1>
+          <p class="detalle__precio" id="detalle-precio">$0.00</p>
+          <p class="detalle__descripcion" id="detalle-descripcion"></p>
+
+          <!-- Stock -->
+          <div class="detalle__stock" id="detalle-stock"></div>
+
+          <!-- Tallas disponibles -->
+          <div class="detalle__section" id="detalle-tallas-section">
+            <h3><i class="fa-solid fa-ruler"></i> Tallas disponibles</h3>
+            <div class="detalle__chips" id="detalle-tallas"></div>
+          </div>
+
+          <!-- Colores disponibles -->
+          <div class="detalle__section" id="detalle-colores-section">
+            <h3><i class="fa-solid fa-palette"></i> Colores disponibles</h3>
+            <div class="detalle__chips" id="detalle-colores"></div>
+          </div>
+
+          <!-- Variantes (talla + color + stock) -->
+          <div class="detalle__section" id="detalle-variantes-section">
+            <h3><i class="fa-solid fa-boxes-stacked"></i> Disponibilidad por variante</h3>
+            <div class="detalle__variantes" id="detalle-variantes"></div>
+          </div>
+
+          <!-- Acciones -->
+          <div class="detalle__actions">
+            <button class="button primary" id="detalle-btn-carrito">
+              <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
+            </button>
+            <a class="button outline detalle__btn-wsp" id="detalle-btn-wsp"
+               href="#" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-whatsapp"></i> Consultar
+            </a>
+          </div>
+
+          <a class="text-link detalle__back" href="catalogo.html">
+            <span>←</span> Volver al catálogo
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <!-- Columna 1: Marca + descripción -->
+      <div class="footer-col footer-col--brand">
+        <div class="footer-brand">
+          GISSI<br>
+          <span>TEXTILES LOS PASTOS</span>
+        </div>
+        <p class="footer-desc">
+          Confección de indumentaria personalizada: deportiva, escolar, laboral y a la medida.
+        </p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook" title="Facebook" rel="noopener">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#" aria-label="Instagram" title="Instagram" rel="noopener">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="#" aria-label="TikTok" title="TikTok" rel="noopener">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+          <a href="https://wa.me/593993939058" aria-label="WhatsApp" title="WhatsApp"
+            target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna 2: Enlaces rápidos -->
+      <div class="footer-col">
+        <h4>Explora</h4>
+        <ul class="footer-list">
+          <li><a href="inicio.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="proceso.html">Proceso</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Contacto -->
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul class="footer-list footer-list--contact">
+          <li>
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Tulcán, Carchi, Ecuador</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-phone"></i>
+            <a href="https://wa.me/593993939058" target="_blank">+593 99 393 9058</a>
+          </li>
+          <li>
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:info@textileslospastos.com">info@textileslospastos.com</a>
+          </li>
+          <li>
+            <i class="fa-solid fa-clock"></i>
+            <span>Lun – Vie: 8h00 – 18h00<br>Sáb: 9h00 – 13h00</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <small>© 2026 GISSI | Textiles Los Pastos · Asociación de Economía Solidaria Los Pastos</small>
+      <small>Hecho con dedicación en Tulcán, Ecuador</small>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Volver arriba">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script defer src="public/script/toast.js"></script>
+  <script defer src="public/script/carrito.js"></script>
+  <script defer src="public/script/script.js"></script>
+  <script defer src="public/script/producto.js"></script>
+</body>
+</html>

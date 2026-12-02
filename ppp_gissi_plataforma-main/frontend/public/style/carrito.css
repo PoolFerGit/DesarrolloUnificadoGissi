@@ -1,0 +1,361 @@
+/* ============================================================
+   GISSI — carrito.css  ·  Se carga en todas las páginas
+   ============================================================ */
+
+/* ---------- Botón en navbar ---------- */
+.carrito-btn {
+  position: relative;
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--fg-2);
+  background: transparent;
+  font-size: 1.05rem;
+  transition: var(--transition);
+  margin-right: 14px;
+}
+.carrito-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.carrito-badge {
+  position: absolute;
+  top: -6px; right: -6px;
+  min-width: 20px; height: 20px;
+  padding: 0 5px;
+  background: var(--accent);
+  color: #0a0a0a;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  display: grid; place-items: center;
+  line-height: 1;
+}
+
+/* En desktop, el margin-left:auto del bloque móvil NO debe aplicar
+   (el botón queda pegado al bloque de iconos de la derecha) */
+@media (min-width: 901px) {
+  .site-header > .carrito-btn { margin-left: 0; }
+}
+
+/* ---------- Overlay ---------- */
+.carrito-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s;
+  z-index: 1200;
+}
+.carrito-overlay.is-open { opacity: 1; visibility: visible; }
+
+/* ---------- Drawer ---------- */
+.carrito-drawer {
+  position: fixed;
+  top: 0; right: 0;
+  width: min(420px, 100vw);
+  height: 100vh;
+  height: 100dvh;   /* navegadores modernos: respeta barra del navegador móvil */
+  background: var(--bg-2);
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s ease;
+  z-index: 1210;
+  box-shadow: -20px 0 60px rgba(0,0,0,0.5);
+}
+.carrito-drawer.is-open { transform: translateX(0); }
+
+body.carrito-open { overflow: hidden; }
+
+/* ---------- Head ---------- */
+.carrito-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.carrito-drawer__head h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--fg);
+}
+.carrito-drawer__head h3 i { color: var(--accent); }
+.carrito-cerrar {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: var(--fg-2);
+  transition: var(--transition);
+}
+.carrito-cerrar:hover {
+  background: var(--bg-3);
+  color: var(--accent);
+}
+
+/* ---------- Body ---------- */
+.carrito-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 14px;
+}
+
+/* ---------- Lista ---------- */
+.carrito-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.carrito-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.carrito-item__img {
+  width: 64px; height: 64px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg-2);
+  display: grid; place-items: center;
+  color: var(--accent);
+  font-size: 1.4rem;
+}
+.carrito-item__img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.carrito-item__info { min-width: 0; }
+.carrito-item__info h4 {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--fg);
+  margin: 0 0 4px;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.carrito-item__precio {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+/* Etiqueta "ref." inyectada por carrito.js */
+.carrito-item__precio small {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-left: 4px;
+  font-weight: 400;
+}
+.carrito-item__qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.qty-btn {
+  width: 26px; height: 26px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg-2);
+  font-size: 14px;
+  line-height: 1;
+  transition: var(--transition);
+}
+.qty-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.carrito-item__qty span {
+  min-width: 20px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--fg);
+}
+.carrito-item__del {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 4px;
+  color: var(--muted);
+  transition: var(--transition);
+}
+.carrito-item__del:hover {
+  color: #ff5a5a;
+  background: rgba(255, 90, 90, 0.1);
+}
+
+/* ---------- Vacío ---------- */
+.carrito-vacio {
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--muted);
+}
+.carrito-vacio i {
+  font-size: 2.6rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.carrito-vacio p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.carrito-vacio__sub {
+  font-size: 0.82rem;
+  opacity: 0.75;
+  max-width: 280px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+.carrito-drawer [hidden],
+.carrito-vacio[hidden],
+.carrito-footer[hidden] {
+  display: none !important;
+}
+
+/* ---------- Footer ---------- */
+.carrito-footer {
+  border-top: 1px solid var(--line);
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.carrito-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.carrito-total span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  max-width: 55%;
+  line-height: 1.3;
+}
+.carrito-total strong {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+/* Nota explicativa inyectada por carrito.js (bajo el total) */
+.carrito-nota {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: -2px 0 10px;
+  padding: 10px 12px;
+  /* Fallback si color-mix no está soportado */
+  background: rgba(255, 122, 31, 0.06);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border-left: 2px solid var(--accent);
+  border-radius: 3px;
+}
+
+.carrito-wa {
+  width: 100%;
+  justify-content: center;
+}
+.carrito-wa i { font-size: 1.15rem; }
+
+.carrito-vaciar {
+  padding: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-radius: 4px;
+  transition: var(--transition);
+}
+.carrito-vaciar:hover { color: #ff5a5a; }
+
+/* ---------- Scrollbar (WebKit) ---------- */
+.carrito-drawer__body::-webkit-scrollbar { width: 8px; }
+.carrito-drawer__body::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 4px;
+}
+.carrito-drawer__body::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ============================================================
+   RESPONSIVE MÓVIL — orden del header: [🛒] [☰]
+   El brand queda a la izquierda; carrito y hamburguesa a la derecha.
+   ============================================================ */
+@media (max-width: 900px) {
+  .site-header {
+    justify-content: space-between;
+  }
+
+  /* El brand ocupa su espacio natural, sin crecer */
+  .site-header > .brand {
+    order: 1;
+    flex: 0 0 auto;
+  }
+
+  /* El carrito va primero (segundo icono visualmente) */
+  .site-header > .carrito-btn {
+    order: 2;
+    margin-left: auto;    /* empuja el bloque de iconos a la derecha */
+    margin-right: 8px;    /* separación con la hamburguesa */
+  }
+
+  /* La hamburguesa va después (extremo derecho) */
+  .site-header > .menu-toggle {
+    order: 3;
+    margin-right: 0;
+  }
+
+  /* El nav móvil se mantiene como panel */
+  .site-header > .main-nav {
+    order: 4; /* irrelevante en móvil por position:fixed */
+  }
+}
+
+/* ---------- Accesibilidad: sin transición en prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .carrito-drawer,
+  .carrito-overlay {
+    transition: none;
+  }
+}
