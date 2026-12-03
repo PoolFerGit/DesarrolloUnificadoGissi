@@ -503,6 +503,20 @@ const cargarProducto = async () => {
     estado.innerHTML = '';
     detalle.hidden = false;
 
+    //Implementación de VER_PRODUCTO
+    if (
+      window.GissiEventos &&
+      productoActual?.producto_id
+    ) {
+
+      window.GissiEventos.registrar(
+        'VER_PRODUCTO',
+        'producto',
+        productoActual.producto_id
+      );
+
+    }
+//HASTA AQUI
     requestAnimationFrame(() => {
       requestAnimationFrame(() => actualizarFlechasThumbs());
     });

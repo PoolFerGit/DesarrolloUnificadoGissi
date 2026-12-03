@@ -117,4 +117,81 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', animarStats);
   animarStats();
 
+
+  //Agragamos el código para registrar eventos de usuario en la plataforma
+
+  const obtenerPaginaActual = () => {
+
+  const archivo =
+    (
+      window.location.pathname
+        .split('/')
+        .pop() || ''
+    ).toLowerCase();
+
+
+  if (
+    !archivo ||
+    archivo === 'index.html' ||
+    archivo === 'inicio.html'
+  ) {
+    return 'inicio';
+  }
+
+
+  return archivo.replace(
+    '.html',
+    ''
+  );
+
+};
+
+
+const registrarVisitaSitio = async () => {
+
+  const visitaRegistrada =
+    sessionStorage.getItem(
+      'gissi_visita_registrada'
+    );
+
+
+  if (
+    visitaRegistrada === 'true'
+  ) {
+    return;
+  }
+
+
+  if (
+    !window.GissiEventos
+  ) {
+    console.warn(
+      'El módulo GissiEventos no está disponible.'
+    );
+
+    return;
+  }
+
+
+  const registrada =
+    await window.GissiEventos.registrar(
+      'VISITA_SITIO',
+      obtenerPaginaActual()
+    );
+
+
+  if (registrada) {
+
+    sessionStorage.setItem(
+      'gissi_visita_registrada',
+      'true'
+    );
+
+  }
+
+};
+
+
+registrarVisitaSitio();
+
 });

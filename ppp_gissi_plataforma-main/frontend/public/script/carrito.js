@@ -79,11 +79,36 @@ const formatearPedidoCarrito = (items, total) => {
 };
 
 // Helper: abre WhatsApp con un mensaje dado
+/**
 const abrirWhatsApp = (mensaje) => {
   if (!mensaje) return;
   const url = `https://api.whatsapp.com/send?phone=${WA_NUMERO}&text=${encodeURIComponent(mensaje)}`;
   window.open(url, '_blank', 'noopener');
 };
+MODIFICAMOS ESTA FUNCIÓN**/
+
+const abrirWhatsApp = (mensaje, idProducto = null) => {
+  if (!mensaje) return;
+
+  const archivo = (window.location.pathname.split('/').pop() || 'inicio.html').toLowerCase();
+
+  const pagina =
+    archivo === 'index.html' || archivo === 'inicio.html'
+      ? 'inicio'
+      : archivo.replace('.html', '');
+
+  if (window.GissiEventos) {
+    window.GissiEventos.registrar(
+      'CLIC_WHATSAPP',
+      pagina,
+      idProducto
+    );
+  }
+
+  const url = `https://api.whatsapp.com/send?phone=${WA_NUMERO}&text=${encodeURIComponent(mensaje)}`;
+  window.open(url, '_blank', 'noopener');
+};
+
 
 // ============================================================
 // 2. ESTADO (leer/escribir localStorage con sanitización)
