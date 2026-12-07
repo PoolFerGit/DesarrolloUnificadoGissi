@@ -3,111 +3,276 @@
     <div class="page-heading">
 
         <div>
-            <h1>Dashboard</h1>
+
+            <h1>
+                Dashboard
+            </h1>
 
             <p>
-                Resumen general del módulo administrativo.
+                Resumen general de la plataforma Gissi.
             </p>
+
         </div>
 
     </div>
 
 
-    <div class="cards">
+    @if (cargando) {
 
-        <article class="card">
+        <div class="estado-dashboard">
 
-            <span>Productos registrados</span>
+            Cargando información...
 
-            <strong>—</strong>
+        </div>
 
-            <small>
-                Pendiente de conexión con API
-            </small>
-
-        </article>
+    }
 
 
-        <article class="card">
+    @if (errorCarga) {
 
-            <span>Productos activos</span>
+        <div class="estado-dashboard error">
 
-            <strong>—</strong>
+            No fue posible cargar la información
+            del Dashboard.
 
-            <small>
-                Estado administrativo
-            </small>
+        </div>
 
-        </article>
-
-
-        <article class="card">
-
-            <span>Productos destacados</span>
-
-            <strong>—</strong>
-
-            <small>
-                Catálogo público
-            </small>
-
-        </article>
+    }
 
 
-        <article class="card">
+    @if (!cargando && !errorCarga) {
 
-            <span>Usuarios</span>
+        <!-- ===================================== -->
+        <!-- ACTIVIDAD DE LA PLATAFORMA -->
+        <!-- ===================================== -->
 
-            <strong>—</strong>
+        <div class="dashboard-section">
 
-            <small>
-                Usuarios del sistema
-            </small>
+            <div class="section-heading">
 
-        </article>
+                <div>
 
-    </div>
+                    <h2>
+                        Actividad de la plataforma
+                    </h2>
 
+                    <p>
+                        Interacciones registradas desde Gissi.
+                    </p>
 
-    <div class="dashboard-grid">
+                </div>
 
-        <section class="panel">
-
-            <h2>Gestión de productos</h2>
-
-            <p>
-                Administra los productos publicados
-                en el catálogo.
-            </p>
-
-            <a href="/productos">
-                Ver productos
-            </a>
-
-        </section>
-
-
-        <section class="panel">
-
-            <h2>Estado del módulo</h2>
-
-            <div class="status">
-                <span>Backend</span>
-                <strong>Implementado</strong>
             </div>
 
-            <div class="status">
-                <span>Integración de bases</span>
-                <strong>En desarrollo</strong>
+
+            <div class="cards cards-eventos">
+
+                <article class="card">
+
+                    <span>
+                        Visitas al sitio
+                    </span>
+
+                    <strong>
+                        {{ visitasSitio }}
+                    </strong>
+
+                    <small>
+                        Sesiones registradas
+                    </small>
+
+                </article>
+
+
+                <article class="card">
+
+                    <span>
+                        Productos consultados
+                    </span>
+
+                    <strong>
+                        {{ productosConsultados }}
+                    </strong>
+
+                    <small>
+                        Visualizaciones de productos
+                    </small>
+
+                </article>
+
+
+                <article class="card">
+
+                    <span>
+                        Clics en WhatsApp
+                    </span>
+
+                    <strong>
+                        {{ clicsWhatsapp }}
+                    </strong>
+
+                    <small>
+                        Interacciones de contacto
+                    </small>
+
+                </article>
+
             </div>
 
-            <div class="status">
-                <span>Frontend</span>
-                <strong>En desarrollo</strong>
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- GRÁFICA DE VISITAS -->
+        <!-- ===================================== -->
+
+        <div class="dashboard-section">
+
+            <div class="chart-card">
+
+                <div class="chart-heading">
+
+                    <div>
+
+                        <h2>
+                            Visitas al sitio
+                        </h2>
+
+                        <p>
+                            Número de visitas registradas
+                            por fecha.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                @if (sinVisitas) {
+
+                    <div class="sin-datos">
+
+                        Todavía no existen visitas
+                        registradas para mostrar.
+
+                    </div>
+
+                }
+
+
+                <div
+                    class="chart-container"
+                    [class.oculto]="sinVisitas"
+                >
+
+                    <canvas
+                        #graficoVisitas
+                    ></canvas>
+
+                </div>
+
             </div>
 
-        </section>
+        </div>
 
-    </div>
+
+        <!-- ===================================== -->
+        <!-- INFORMACIÓN ADMINISTRATIVA -->
+        <!-- ===================================== -->
+
+        <div class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Información administrativa
+                    </h2>
+
+                    <p>
+                        Resumen de productos y usuarios
+                        registrados en PanelAdmin.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="cards">
+
+                <article class="card">
+
+                    <span>
+                        Productos registrados
+                    </span>
+
+                    <strong>
+                        {{ productosRegistrados }}
+                    </strong>
+
+                    <small>
+                        Total de productos
+                    </small>
+
+                </article>
+
+
+                <article class="card">
+
+                    <span>
+                        Productos activos
+                    </span>
+
+                    <strong>
+                        {{ productosActivos }}
+                    </strong>
+
+                    <small>
+                        Disponibles actualmente
+                    </small>
+
+                </article>
+
+
+                <article class="card">
+
+                    <span>
+                        Productos destacados
+                    </span>
+
+                    <strong>
+                        {{ productosDestacados }}
+                    </strong>
+
+                    <small>
+                        Marcados como destacados
+                    </small>
+
+                </article>
+
+
+                <article class="card">
+
+                    <span>
+                        Usuarios registrados
+                    </span>
+
+                    <strong>
+                        {{ usuariosRegistrados }}
+                    </strong>
+
+                    <small>
+                        Usuarios administrativos
+                    </small>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    }
 
 </section>
