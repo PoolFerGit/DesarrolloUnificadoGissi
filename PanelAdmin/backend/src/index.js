@@ -11,6 +11,7 @@ import categoriasRoutes from './routes/categorias.routes.js';
 import usuariosRoutes from './routes/usuarios.routes.js';
 import authRoutes from './routes/auth.routes.js';
 import eventosRoutes from './routes/eventos.routes.js';
+import dashboardRoutes from './routes/dashboard.routes.js';
 const app = express();
 
 app.use(cors({
@@ -19,14 +20,7 @@ app.use(cors({
 
 app.use(express.json());
 
-app.use(
-    '/uploads',
-    express.static(
-        path.resolve(
-            'uploads'
-        )
-    )
-);
+app.use('/uploads',express.static(path.resolve('uploads')));
 
 app.get('/api/health', (request, response) => {
     response.status(200).json({
@@ -43,6 +37,7 @@ app.use('/api/usuarios', usuariosRoutes);
 app.use('/api/auth', authRoutes);
 
 app.use('/api/eventos', eventosRoutes);
+app.use('/api/dashboard',dashboardRoutes);
 
 // Middleware para manejar rutas no encontradas
 app.use(notFound);
