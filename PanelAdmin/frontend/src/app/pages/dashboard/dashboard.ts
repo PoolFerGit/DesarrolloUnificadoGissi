@@ -1,4 +1,5 @@
 import {
+  ChangeDetectorRef,
   Component,
   ElementRef,
   OnDestroy,
@@ -19,31 +20,61 @@ import {
   styleUrl: './dashboard.css',
   templateUrl: './dashboard.html',
 })
-export class Dashboard implements OnInit, OnDestroy {
+export class Dashboard
+  implements OnInit, OnDestroy {
+
 
   @ViewChild('graficoVisitas')
-  graficoVisitas!: ElementRef<HTMLCanvasElement>;
+  graficoVisitas!:
+    ElementRef<HTMLCanvasElement>;
 
+
+  // ==========================================
+  // INDICADORES DE EVENTOS
+  // ==========================================
 
   visitasSitio = 0;
+
   productosConsultados = 0;
+
   clicsWhatsapp = 0;
 
+
+  // ==========================================
+  // INDICADORES ADMINISTRATIVOS
+  // ==========================================
+
   productosRegistrados = 0;
+
   productosActivos = 0;
+
   productosDestacados = 0;
 
   usuariosRegistrados = 0;
 
+
+  // ==========================================
+  // ESTADOS DE LA VISTA
+  // ==========================================
+
   cargando = true;
+
   errorCarga = false;
+
   sinVisitas = false;
+
 
   private grafico?: Chart;
 
 
   constructor(
-    private dashboardService: DashboardService
+
+    private dashboardService:
+      DashboardService,
+
+    private changeDetector:
+      ChangeDetectorRef
+
   ) {}
 
 
@@ -54,114 +85,153 @@ export class Dashboard implements OnInit, OnDestroy {
   }
 
 
+  // ==========================================
+  // CARGAR INFORMACIÓN DEL DASHBOARD
+  // ==========================================
+
   cargarDashboard(): void {
 
     this.cargando = true;
+
     this.errorCarga = false;
+
+    this.sinVisitas = false;
 
 
     this.dashboardService
       .obtenerDatosDashboard()
       .subscribe({
 
-        next: (respuesta) => {
+        next: (
+          respuesta
+        ) => {
 
-          const eventos =
-            respuesta.eventos.eventos || [];
-
-          const productos =
-            respuesta.productos.productos || [];
-
-          const usuarios =
-            respuesta.usuarios.usuarios || [];
+          const resumen =
+            respuesta.resumen ?? {};
 
 
-          // ==========================================
+          // ======================================
           // EVENTOS
-          // ==========================================
+          // ======================================
 
           this.visitasSitio =
-            eventos.filter(
-              (evento: any) =>
-                evento.tipo_evento ===
-                'VISITA_SITIO'
-            ).length;
+            Number(
+              resumen.visitas_sitio ?? 0
+            );
 
 
           this.productosConsultados =
-            eventos.filter(
-              (evento: any) =>
-                evento.tipo_evento ===
-                'VER_PRODUCTO'
-            ).length;
+            Number(
+              resumen.productos_consultados ?? 0
+            );
 
 
           this.clicsWhatsapp =
-            eventos.filter(
-              (evento: any) =>
-                evento.tipo_evento ===
-                'CLIC_WHATSAPP'
-            ).length;
+            Number(
+              resumen.clics_whatsapp ?? 0
+            );
 
 
-          // ==========================================
+          // ======================================
           // PRODUCTOS
-          // ==========================================
+          // ======================================
 
           this.productosRegistrados =
-            productos.length;
+            Number(
+              resumen.productos_registrados ?? 0
+            );
 
 
           this.productosActivos =
-            productos.filter(
-              (producto: any) =>
-                producto.activo === true ||
-                producto.activo === 1
-            ).length;
+            Number(
+              resumen.productos_activos ?? 0
+            );
 
 
           this.productosDestacados =
-            productos.filter(
-              (producto: any) =>
-                producto.producto_destacado === true ||
-                producto.producto_destacado === 1
-            ).length;
+            Number(
+              resumen.productos_destacados ?? 0
+            );
 
 
-          // ==========================================
+          // ======================================
           // USUARIOS
-          // ==========================================
+          // ======================================
 
           this.usuariosRegistrados =
-            usuarios.length;
+            Number(
+              resumen.usuarios_registrados ?? 0
+            );
 
 
-          this.cargando = false;
+          // ======================================
+          // VISITAS POR FECHA
+          // ======================================
+
+          const visitasPorFecha =
+            Array.isArray(
+              resumen.visitas_por_fecha
+            )
+              ? resumen.visitas_por_fecha
+              : [];
 
 
-          // Esperamos que Angular actualice el HTML
-          // antes de generar la gráfica.
-          setTimeout(
-            () => {
-              this.crearGraficoVisitas(
-                eventos
-              );
-            },
-            0
+          this.sinVisitas =
+            visitasPorFecha.length === 0;
+
+
+          this.cargando =
+            false;
+
+
+          // ======================================
+          // IMPORTANTE:
+          // Forzar actualización del HTML
+          // antes de utilizar el canvas
+          // ======================================
+
+          this.changeDetector
+            .detectChanges();
+
+
+          if (
+            this.sinVisitas
+          ) {
+
+            this.destruirGrafico();
+
+            return;
+
+          }
+
+
+          this.crearGraficoVisitas(
+            visitasPorFecha
           );
 
         },
 
 
-        error: (error) => {
+        error: (
+          error
+        ) => {
 
           console.error(
             'Error al cargar el Dashboard:',
             error
           );
 
-          this.errorCarga = true;
-          this.cargando = false;
+
+          this.errorCarga =
+            true;
+
+
+          this.cargando =
+            false;
+
+
+          this.changeDetector
+            .detectChanges();
 
         }
 
@@ -170,160 +240,106 @@ export class Dashboard implements OnInit, OnDestroy {
   }
 
 
-  private crearGraficoVisitas(
-    eventos: any[]
-  ): void {
+  // ==========================================
+  // CREAR GRÁFICO DE VISITAS
+  // ==========================================
 
-    const visitas =
-      eventos.filter(
-        (evento: any) =>
-          evento.tipo_evento ===
-          'VISITA_SITIO'
-      );
+  private crearGraficoVisitas(
+    datos: any[]
+  ): void {
 
 
     if (
-      visitas.length === 0
+      !this.graficoVisitas
+        ?.nativeElement
     ) {
 
-      this.sinVisitas = true;
+      console.error(
+        'No se encontró el canvas del gráfico.'
+      );
 
       return;
 
     }
 
 
-    this.sinVisitas = false;
-
-
-    // ==========================================
-    // AGRUPAR VISITAS POR FECHA
-    // ==========================================
-
-    const visitasPorFecha =
-      new Map<
-        string,
-        {
-          fecha: Date;
-          cantidad: number;
-        }
-      >();
-
-
-    for (
-      const visita
-      of visitas
-    ) {
-
-      const fecha =
-        new Date(
-          visita.fecha_hora
-        );
-
-
-      const clave =
-        `${fecha.getFullYear()}-` +
-        `${fecha.getMonth()}-` +
-        `${fecha.getDate()}`;
-
-
-      if (
-        visitasPorFecha.has(
-          clave
-        )
-      ) {
-
-        visitasPorFecha.get(
-          clave
-        )!.cantidad++;
-
-      }
-      else {
-
-        visitasPorFecha.set(
-          clave,
-          {
-            fecha:
-              new Date(
-                fecha.getFullYear(),
-                fecha.getMonth(),
-                fecha.getDate()
-              ),
-
-            cantidad:
-              1
-          }
-        );
-
-      }
-
-    }
-
-
-    // ==========================================
-    // ORDENAR POR FECHA
-    // ==========================================
-
-    const datosOrdenados =
-      Array
-        .from(
-          visitasPorFecha.values()
-        )
-        .sort(
-          (a, b) =>
-            a.fecha.getTime() -
-            b.fecha.getTime()
-        );
-
+    // ======================================
+    // ETIQUETAS
+    // ======================================
 
     const etiquetas =
-      datosOrdenados.map(
+      datos.map(
+        dato => {
+
+          const fecha =
+            String(
+              dato.fecha ?? ''
+            );
+
+
+          const partes =
+            fecha.split('-');
+
+
+          if (
+            partes.length === 3
+          ) {
+
+            return (
+              `${partes[2]}/` +
+              `${partes[1]}`
+            );
+
+          }
+
+
+          return fecha;
+
+        }
+      );
+
+
+    // ======================================
+    // CANTIDAD DE VISITAS
+    // ======================================
+
+    const cantidades =
+      datos.map(
         dato =>
-          dato.fecha.toLocaleDateString(
-            'es-EC',
-            {
-              day: '2-digit',
-              month: '2-digit'
-            }
+          Number(
+            dato.cantidad ?? 0
           )
       );
 
 
-    const cantidades =
-      datosOrdenados.map(
-        dato =>
-          dato.cantidad
-      );
+    // ======================================
+    // ELIMINAR GRÁFICO ANTERIOR
+    // ======================================
+
+    this.destruirGrafico();
 
 
-    // ==========================================
-    // ELIMINAR GRÁFICA ANTERIOR
-    // ==========================================
-
-    if (
-      this.grafico
-    ) {
-
-      this.grafico.destroy();
-
-    }
-
-
-    // ==========================================
-    // CREAR GRÁFICA
-    // ==========================================
+    // ======================================
+    // CREAR GRÁFICO
+    // ======================================
 
     this.grafico =
       new Chart(
-        this.graficoVisitas.nativeElement,
+
+        this.graficoVisitas
+          .nativeElement,
+
         {
 
-          type: 'line',
+          type:
+            'line',
+
 
           data: {
 
             labels:
               etiquetas,
+
 
             datasets: [
               {
@@ -431,12 +447,18 @@ export class Dashboard implements OnInit, OnDestroy {
           }
 
         }
+
       );
 
   }
 
 
-  ngOnDestroy(): void {
+  // ==========================================
+  // DESTRUIR GRÁFICO
+  // ==========================================
+
+  private destruirGrafico():
+    void {
 
     if (
       this.grafico
@@ -444,7 +466,21 @@ export class Dashboard implements OnInit, OnDestroy {
 
       this.grafico.destroy();
 
+      this.grafico =
+        undefined;
+
     }
+
+  }
+
+
+  // ==========================================
+  // LIMPIEZA DEL COMPONENTE
+  // ==========================================
+
+  ngOnDestroy(): void {
+
+    this.destruirGrafico();
 
   }
 
