@@ -12,6 +12,54 @@
     border-bottom: 1px solid #e5e7eb;
 }
 
+.menu-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    padding: 9px;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 2px;
+    margin: 4px 0;
+    background: #172033;
+}
+
+@media (max-width: 768px) {
+    .header {
+        height: auto;
+        min-height: 64px;
+        gap: 10px;
+        padding: 10px 16px;
+    }
+
+    .menu-toggle {
+        display: block;
+        flex: 0 0 auto;
+    }
+
+    .header > div:nth-of-type(1) {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .header h2 {
+        font-size: 16px;
+    }
+
+    .header p {
+        display: none;
+    }
+
+    .user > div:last-child {
+        display: none;
+    }
+}
+
 .header h2 {
     margin: 0;
 

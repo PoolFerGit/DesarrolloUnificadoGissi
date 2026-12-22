@@ -94,24 +94,38 @@
         >
 
 
-        <label
-            for="editarFoto"
+        <button
+            type="button"
             class="btn-secondary"
+            (click)="abrirCamara()"
         >
             Tomar foto
-        </label>
-
-        <input
-            id="editarFoto"
-            type="file"
-            accept="image/*"
-            capture="environment"
-            hidden
-            (change)="seleccionarImagenes($event)"
-        >
+        </button>
 
     </div>
 
+    @if (camaraAbierta()) {
+        <div class="camara-modal" role="dialog" aria-modal="true">
+            <div class="camara-contenido">
+                <video #camaraVideo autoplay playsinline [hidden]="!!camaraCapturaUrl()"></video>
+                @if (camaraCapturaUrl()) {
+                    <img [src]="camaraCapturaUrl()" alt="Vista previa de fotografía">
+                }
+                @if (camaraError()) {
+                    <small class="error">{{ camaraError() }}</small>
+                }
+                <div class="camara-acciones">
+                    @if (!camaraCapturaUrl()) {
+                        <button type="button" class="btn-primary" (click)="capturarFoto()">Capturar</button>
+                    } @else {
+                        <button type="button" class="btn-secondary" (click)="repetirFoto()">Repetir</button>
+                        <button type="button" class="btn-primary" (click)="usarFoto()">Usar fotografía</button>
+                    }
+                    <button type="button" class="btn-secondary" (click)="cerrarCamara()">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    }
 
     @if (
         imagenesProducto().length === 0

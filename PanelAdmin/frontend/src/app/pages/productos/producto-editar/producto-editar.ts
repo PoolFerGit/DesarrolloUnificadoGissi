@@ -1,6 +1,9 @@
 import {
     Component,
+    ElementRef,
     OnInit,
+    OnDestroy,
+    ViewChild,
     inject,
     signal
 } from '@angular/core';
@@ -36,6 +39,8 @@ import {
     ProductoImagen,
 } from '../../../models/producto';
 
+import { CamaraService } from '../../../services/camara';
+
 
 @Component({
     selector: 'app-producto-editar',
@@ -52,7 +57,17 @@ import {
         './producto-editar.css'
 })
 export class ProductoEditar
-    implements OnInit {
+    implements OnInit, OnDestroy {
+
+    @ViewChild('camaraVideo')
+    camaraVideo!: ElementRef<HTMLVideoElement>;
+
+    private camaraService = inject(CamaraService);
+
+    camaraAbierta = signal(false);
+    camaraCapturaUrl = signal('');
+    camaraCapturaArchivo = signal<File | null>(null);
+    camaraError = signal('');
 
 
     private fb =
@@ -440,6 +455,64 @@ seleccionarImagenes(
 
     input.value = '';
 
+}
+
+async abrirCamara(): Promise<void> {
+    this.camaraError.set('');
+    this.camaraAbierta.set(true);
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    try {
+        await this.camaraService.abrir(this.camaraVideo.nativeElement);
+    } catch (error) {
+        this.camaraError.set(error instanceof Error ? error.message : 'No fue posible acceder a la cámara.');
+    }
+}
+
+async capturarFoto(): Promise<void> {
+    try {
+        const archivo = await this.camaraService.capturar(this.camaraVideo.nativeElement);
+        if (this.camaraCapturaUrl()) {
+            URL.revokeObjectURL(this.camaraCapturaUrl());
+        }
+        this.camaraCapturaArchivo.set(archivo);
+        this.camaraCapturaUrl.set(URL.createObjectURL(archivo));
+    } catch (error) {
+        this.camaraError.set(error instanceof Error ? error.message : 'No fue posible capturar la fotografía.');
+    }
+}
+
+repetirFoto(): void {
+    if (this.camaraCapturaUrl()) {
+        URL.revokeObjectURL(this.camaraCapturaUrl());
+    }
+    this.camaraCapturaUrl.set('');
+    this.camaraCapturaArchivo.set(null);
+}
+
+usarFoto(): void {
+    const archivo = this.camaraCapturaArchivo();
+    const url = this.camaraCapturaUrl();
+    if (!archivo || !url) {
+        return;
+    }
+    this.imagenesPendientes.update(actuales => [...actuales, { archivo, url }]);
+    this.camaraCapturaArchivo.set(null);
+    this.camaraCapturaUrl.set('');
+    this.cerrarCamara();
+}
+
+cerrarCamara(): void {
+    this.camaraService.cerrar();
+    if (this.camaraCapturaUrl()) {
+        URL.revokeObjectURL(this.camaraCapturaUrl());
+    }
+    this.camaraCapturaUrl.set('');
+    this.camaraCapturaArchivo.set(null);
+    this.camaraAbierta.set(false);
+}
+
+ngOnDestroy(): void {
+    this.cerrarCamara();
 }
 
 

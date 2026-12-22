@@ -481,6 +481,19 @@
 
 }
 
+@media (max-width: 360px) {
+    .form-card,
+    .imagenes-card {
+        padding: 12px;
+    }
+
+    .imagen-item,
+    .imagen-item img,
+    .btn-eliminar-imagen {
+        width: 100%;
+    }
+}
+
 .imagenes-card {
     margin-bottom: 22px;
     padding: 20px;

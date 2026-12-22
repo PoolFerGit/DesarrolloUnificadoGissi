@@ -24,3 +24,52 @@ app-sidebar {
 .admin-content {
     padding: 30px;
 }
+
+.sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .admin-layout {
+        display: block;
+        width: 100%;
+    }
+
+    app-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 50;
+        width: min(280px, 82vw);
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    app-sidebar.abierto {
+        transform: translateX(0);
+    }
+
+    .admin-main {
+        width: 100%;
+    }
+
+    .admin-content {
+        padding: 16px;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        border: 0;
+        background: rgba(15, 23, 42, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        display: block;
+        transition: opacity 0.25s ease;
+    }
+
+    .sidebar-overlay.visible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}

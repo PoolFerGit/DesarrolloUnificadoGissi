@@ -608,11 +608,35 @@
     }
 
     .form-card {
-        padding: 18px;
+        padding: 14px;
     }
 
     .acciones {
         flex-direction: column-reverse;
+    }
+
+    @media (max-width: 360px) {
+        .producto-form {
+            width: 100%;
+        }
+
+        .form-card {
+            padding: 12px;
+        }
+
+        .page-header h1 {
+            font-size: 24px;
+        }
+
+        .imagen-item,
+        .imagen-item img,
+        .btn-eliminar-imagen {
+            width: 100%;
+        }
+
+        .resumen-importacion {
+            grid-template-columns: 1fr;
+        }
     }
 
     .acciones .btn-primary,

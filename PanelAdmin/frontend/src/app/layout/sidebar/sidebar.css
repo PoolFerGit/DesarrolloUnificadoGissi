@@ -107,3 +107,19 @@
 .sidebar-footer button:hover {
     color: white;
 }
+
+:host {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    :host {
+        height: 100%;
+        background: #172033;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: 100%;
+    }
+}

@@ -31,6 +31,7 @@
         <a
             routerLink="/dashboard"
             routerLinkActive="active"
+            (click)="cerrar.emit()"
         >
             Dashboard
         </a>
@@ -39,6 +40,7 @@
         <a
             routerLink="/productos"
             routerLinkActive="active"
+            (click)="cerrar.emit()"
         >
             Productos
         </a>
@@ -51,6 +53,7 @@
             <a
                 routerLink="/usuarios"
                 routerLinkActive="active"
+                (click)="cerrar.emit()"
             >
                 Usuarios
             </a>

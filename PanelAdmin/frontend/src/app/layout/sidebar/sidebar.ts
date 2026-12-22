@@ -1,6 +1,9 @@
 import {
     Component,
-    inject
+    inject,
+    input,
+    output,
+    HostBinding
 } from '@angular/core';
 
 import {
@@ -33,6 +36,8 @@ import {
 })
 export class Sidebar {
 
+    abierto = input(false);
+    cerrar = output<void>();
 
     permisos =
         inject(PermisosService);
@@ -40,5 +45,10 @@ export class Sidebar {
 
     authService =
         inject(AuthService);
+
+    @HostBinding('class.abierto')
+    get abiertoHost(): boolean {
+        return this.abierto();
+    }
 
 }

@@ -1,6 +1,7 @@
 import {
     Component,
-    inject
+    inject,
+    output
 } from '@angular/core';
 
 import {
@@ -21,6 +22,7 @@ import {
 })
 export class Header {
 
+    menuToggle = output<void>();
 
     authService =
         inject(AuthService);
