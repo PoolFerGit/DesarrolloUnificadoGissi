@@ -1,5 +1,14 @@
 import catalogoPool from '../config/dbCatalogo.js';
 
+export async function existeProductoCatalogo(idProducto) {
+    const [filas] = await catalogoPool.query(
+        'SELECT 1 FROM producto WHERE producto_id = ? LIMIT 1',
+        [idProducto]
+    );
+    // pruebas: verificar ID existente y rechazado para ID inexistente.
+    return filas.length > 0;
+}
+
 export async function listarCategoriasCatalogo() {
 
     const [categorias] =
@@ -105,6 +114,9 @@ export async function buscarProductoCatalogoPorId(
         await catalogoPool.query(
             `SELECT
                 p.producto_id,
+                p.producto_nombre,
+                p.producto_descripcion,
+                p.producto_precio,
                 p.categoria_id,
                 c.categoria_nombre,
                 p.producto_destacado
@@ -430,16 +442,34 @@ export async function reemplazarInventarioCatalogo(
     idProducto,
     producto
 ) {
-
-    await eliminarInventarioCatalogo(
-        idProducto
+    const [inventarios] = await catalogoPool.query(
+        `SELECT inventario_id
+         FROM inventario
+         WHERE producto_id = ?
+         ORDER BY inventario_id ASC`,
+        [idProducto]
     );
 
+    const talla = await buscarOCrearTallaCatalogo(producto.talla_tamano);
+    const color = await buscarOCrearColorCatalogo(producto.color);
 
-    return registrarInventarioCatalogo(
-        idProducto,
-        producto
+    if (inventarios.length === 0) {
+        return registrarInventarioCatalogo(idProducto, producto);
+    }
+
+    // pruebas: al editar se conserva inventario_id, stock y relaciones.
+    await catalogoPool.query(
+        `UPDATE inventario
+         SET talla_id = ?, color_id = ?
+         WHERE inventario_id = ?`,
+        [talla.talla_id, color.color_id, inventarios[0].inventario_id]
     );
+
+    return {
+        inventario_id: inventarios[0].inventario_id,
+        talla,
+        color
+    };
 
 }
 

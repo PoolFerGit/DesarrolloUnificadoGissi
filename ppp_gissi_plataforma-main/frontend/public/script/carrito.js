@@ -502,7 +502,8 @@ window.GissiCarrito = {
   // Consulta individual con mensaje formateado (cotización)
   consultarProducto: (producto) => {
     const msg = formatearConsultaProducto(producto);
-    abrirWhatsApp(msg);
+    // pruebas: verificar CLIC_WHATSAPP con el id del producto consultado.
+    abrirWhatsApp(msg, Number(producto?.id) || null);
   },
   // Utilidades de testing / preview
   mensajeProducto: (producto) => formatearConsultaProducto(producto),

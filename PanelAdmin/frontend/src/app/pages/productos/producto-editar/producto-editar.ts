@@ -17,6 +17,8 @@ import {
     RouterLink
 } from '@angular/router';
 
+import { environment } from '../../../../environments/environment';
+
 import {
     HttpErrorResponse
 } from '@angular/common/http';
@@ -628,7 +630,8 @@ urlImagen(
 
 
     return (
-        'http://localhost:3001' +
+        // pruebas: comprobar rutas relativas de imágenes con environment.apiBaseUrl.
+        environment.apiBaseUrl +
         ruta
     );
 

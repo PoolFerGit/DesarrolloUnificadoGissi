@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon app.js",
-    "test-db": "node test-connection.js"
+    "test-db": "node test-connection.js",
+    "test": "node --test test/*.test.js"
   },
   "keywords": [],
   "author": "",

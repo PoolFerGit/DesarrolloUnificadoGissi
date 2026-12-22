@@ -14,9 +14,15 @@ import eventosRoutes from './routes/eventos.routes.js';
 import dashboardRoutes from './routes/dashboard.routes.js';
 const app = express();
 
-app.use(cors({
-    origin:['http://localhost:4300', 'http://localhost:5500','http://127.0.0.1:5500']
-}));
+const origenesLocalesPermitidos =
+    (process.env.CORS_ORIGINS ||
+        'http://localhost:4300,http://localhost:5500,http://127.0.0.1:5500')
+        .split(',')
+        .map(origen => origen.trim())
+        .filter(Boolean);
+
+// pruebas: verificar PanelAdmin 4300 y Gissi 5500/127.0.0.1:5500.
+app.use(cors({ origin: origenesLocalesPermitidos }));
 
 app.use(express.json());
 

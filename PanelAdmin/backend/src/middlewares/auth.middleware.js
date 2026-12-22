@@ -1,9 +1,10 @@
 import jwt from 'jsonwebtoken';
 
 import ApiError from '../utils/ApiError.js';
+import {buscarUsuarioPorId} from '../services/usuarios.service.js';
 
 
-export function verificarAutenticacion(
+export async function verificarAutenticacion(
     request,
     response,
     next
@@ -34,16 +35,45 @@ export function verificarAutenticacion(
             authorization.substring(7);
 
 
-        const usuario =
-            jwt.verify(
+        let usuario;
+        try {
+            usuario = jwt.verify(
                 token,
                 process.env.JWT_SECRET
             );
+        } catch (error) {
+            return next(
+                new ApiError(
+                    401,
+                    'La sesión no es válida o ha expirado.'
+                )
+            );
+        }
 
 
-        request.usuario =
-            usuario;
+        const usuarioActual =
+            await buscarUsuarioPorId(usuario.id_usuario);
 
+        if (!usuarioActual) {
+            throw new ApiError(
+                401,
+                'El usuario ya no existe.'
+            );
+        }
+
+        if (!Boolean(usuarioActual.activo)) {
+            throw new ApiError(
+                401,
+                'El usuario se encuentra inactivo.'
+            );
+        }
+
+        request.usuario = {
+            ...usuario,
+            id_usuario: usuarioActual.id_usuario,
+            correo: usuarioActual.correo,
+            rol: usuarioActual.rol
+        };
 
         next();
 
@@ -58,12 +88,7 @@ export function verificarAutenticacion(
         }
 
 
-        next(
-            new ApiError(
-                401,
-                'La sesión no es válida o ha expirado.'
-            )
-        );
+        next(error);
 
     }
 

@@ -10,6 +10,24 @@
 
 .page-heading {
     margin-bottom: 28px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.dashboard-refresh {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #374151;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.dashboard-refresh:disabled {
+    cursor: wait;
+    opacity: 0.65;
 }
 
 .page-heading h1 {

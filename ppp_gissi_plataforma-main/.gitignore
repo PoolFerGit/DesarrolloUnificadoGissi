@@ -3,10 +3,21 @@ node_modules/
 
 # Variables de entorno
 .env
+.env.*
+!.env.example
+
+# Builds y caches
+dist/
+coverage/
+.angular/
+tmp/
 
 # Archivos del sistema
 .DS_Store
 Thumbs.db
+
+# Credenciales
+client_secret_*.json
 
 # Directorio de logs
 logs/

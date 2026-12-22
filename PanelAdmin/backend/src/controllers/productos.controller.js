@@ -6,6 +6,25 @@ import {unlink} from 'fs/promises';
 import ApiError from '../utils/ApiError.js';
 import path from 'path';
 import {registrarImagenProducto, listarImagenesProducto, buscarImagenProducto, eliminarImagenProducto, establecerImagenPrincipalCatalogo} from '../services/catalogo.service.js';
+import fs from 'fs/promises';
+
+async function tieneFirmaImagen(ruta) {
+    const datos = await fs.readFile(ruta);
+    const cabecera = datos.subarray(0, 12);
+    const jpeg = cabecera[0] === 0xff && cabecera[1] === 0xd8 && cabecera[2] === 0xff;
+    const png = cabecera.subarray(0, 8).equals(Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]));
+    const webp = cabecera.subarray(0, 4).toString('ascii') === 'RIFF'
+        && cabecera.subarray(8, 12).toString('ascii') === 'WEBP';
+    return jpeg || png || webp;
+}
+
+async function tieneFirmaExcel(ruta) {
+    const datos = await fs.readFile(ruta);
+    const cabecera = datos.subarray(0, 8);
+    const xlsx = cabecera.subarray(0, 4).equals(Buffer.from([0x50,0x4b,0x03,0x04]));
+    const xls = cabecera.subarray(0, 8).equals(Buffer.from([0xd0,0xcf,0x11,0xe0,0xa1,0xb1,0x1a,0xe1]));
+    return xlsx || xls;
+}
 
 
 export const obtenerProductos = async (request, response, next) => {
@@ -310,6 +329,10 @@ export const importarProductosExcel = async (
         rutaArchivo =
             request.file.path;
 
+        if (!await tieneFirmaExcel(rutaArchivo)) {
+            throw new ApiError(400, 'El archivo no tiene un contenido Excel válido.');
+        }
+
 
         const filas =
             leerProductosExcel(
@@ -406,6 +429,9 @@ export const subirImagenesProducto = async (
     next
 ) => {
 
+    const imagenesRegistradas =
+        [];
+
     try {
 
         const producto =
@@ -439,6 +465,15 @@ export const subirImagenesProducto = async (
 
         }
 
+        for (const archivo of archivos) {
+            if (!await tieneFirmaImagen(archivo.path)) {
+                await Promise.all(archivos.map(async item => {
+                    try { await unlink(item.path); } catch {}
+                }));
+                throw new ApiError(400, 'Una de las imágenes no tiene un contenido válido.');
+            }
+        }
+
 
         const imagenesExistentes =
             await listarImagenesProducto(
@@ -464,9 +499,6 @@ export const subirImagenesProducto = async (
                 ) + 1;
 
         }
-
-
-        const imagenesRegistradas = [];
 
 
         for (
@@ -521,6 +553,22 @@ export const subirImagenesProducto = async (
     }
     catch (error) {
 
+        await Promise.all(
+            imagenesRegistradas.map(async imagen => {
+                try {
+                    await eliminarImagenProducto(
+                        request.idProducto,
+                        imagen.producto_imagen_id
+                    );
+                } catch {}
+            })
+        );
+
+        await Promise.all(
+            (request.files || []).map(async archivo => {
+                try { await unlink(archivo.path); } catch {}
+            })
+        );
         next(error);
 
     }

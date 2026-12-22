@@ -22,6 +22,8 @@ import {
     RespuestaCategorias
 } from '../models/categoria';
 
+import { environment } from '../../environments/environment';
+
 
 @Injectable({
     providedIn: 'root'
@@ -32,9 +34,10 @@ export class ProductosService {
         inject(HttpClient);
 
     private apiUrl =
-        'http://localhost:3001/api/productos';
+        // pruebas: verificar CRUD, Excel e imágenes con la URL centralizada.
+        `${environment.apiUrl}/productos`;
     private apiUrlCategorias =
-        'http://localhost:3001/api/categorias';
+        `${environment.apiUrl}/categorias`;
 
 
 

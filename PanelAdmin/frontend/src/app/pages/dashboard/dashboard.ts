@@ -1,11 +1,13 @@
 import {
   ChangeDetectorRef,
   Component,
+  DestroyRef,
   ElementRef,
   OnDestroy,
   OnInit,
   ViewChild
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import Chart from 'chart.js/auto';
 
@@ -73,7 +75,10 @@ export class Dashboard
       DashboardService,
 
     private changeDetector:
-      ChangeDetectorRef
+      ChangeDetectorRef,
+
+    private destroyRef:
+      DestroyRef
 
   ) {}
 
@@ -100,6 +105,7 @@ export class Dashboard
 
     this.dashboardService
       .obtenerDatosDashboard()
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
 
         next: (
@@ -175,9 +181,13 @@ export class Dashboard
               ? resumen.visitas_por_fecha
               : [];
 
+          // pruebas: verificar ceros en días sin visitas dentro del rango registrado.
+          const visitasCompletas =
+            this.completarDiasSinVisitas(visitasPorFecha);
+
 
           this.sinVisitas =
-            visitasPorFecha.length === 0;
+            visitasCompletas.length === 0;
 
 
           this.cargando =
@@ -206,7 +216,7 @@ export class Dashboard
 
 
           this.crearGraficoVisitas(
-            visitasPorFecha
+            visitasCompletas
           );
 
         },
@@ -229,14 +239,60 @@ export class Dashboard
           this.cargando =
             false;
 
+          this.destruirGrafico();
 
           this.changeDetector
             .detectChanges();
 
         }
-
       });
 
+  }
+
+
+  private completarDiasSinVisitas(datos: any[]): any[] {
+          if (!datos.length) {
+            return [];
+          }
+
+          const cantidades = new Map<string, number>();
+          datos.forEach(dato => {
+            const fecha = String(dato.fecha ?? '');
+            const valor = Number(dato.cantidad ?? 0);
+            const fechaValida = /^\d{4}-\d{2}-\d{2}$/.test(fecha)
+              && !Number.isNaN(new Date(`${fecha}T00:00:00`).getTime());
+            if (fechaValida && Number.isFinite(valor) && valor >= 0) {
+              cantidades.set(fecha, valor);
+            }
+          });
+
+          if (cantidades.size === 0) {
+            return [];
+          }
+
+          const fechas = [...cantidades.keys()].sort();
+          const inicio = new Date(`${fechas[0]}T00:00:00`);
+          const fin = new Date(`${fechas[fechas.length - 1]}T00:00:00`);
+          const resultado: any[] = [];
+
+          for (
+            let actual = new Date(inicio);
+            actual <= fin;
+            actual.setDate(actual.getDate() + 1)
+          ) {
+            const fecha =
+              `${actual.getFullYear()}-` +
+              `${String(actual.getMonth() + 1).padStart(2, '0')}-` +
+              String(actual.getDate()).padStart(2, '0');
+
+            resultado.push({
+              fecha,
+              // pruebas: verificar que una fecha ausente conserve cero.
+              cantidad: cantidades.get(fecha) ?? 0
+            });
+          }
+
+          return resultado;
   }
 
 
@@ -285,10 +341,8 @@ export class Dashboard
             partes.length === 3
           ) {
 
-            return (
-              `${partes[2]}/` +
-              `${partes[1]}`
-            );
+            // pruebas: verificar que etiquetas de años distintos no sean ambiguas.
+            return `${partes[2]}/${partes[1]}/${partes[0]}`;
 
           }
 

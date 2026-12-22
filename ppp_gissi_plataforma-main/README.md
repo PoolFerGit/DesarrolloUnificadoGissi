@@ -18,6 +18,14 @@ El sistema está diseñado para escalar progresivamente. Actualmente incluye:
 - Compresión gzip/brotli de respuestas.
 - Frontend responsivo con catálogo, detalle, carrito y checkout por WhatsApp.
 - Selector de tema (12 paletas de color).
+- Registro de eventos hacia PanelAdmin: visita, visualización de producto y clic de WhatsApp.
+
+### Estado de integración
+
+La integración con PanelAdmin está implementada mediante una configuración local
+compartida en `frontend/public/script/config.js`. El Dashboard administrativo
+consume eventos reales y mantiene Chart.js. Requiere validación extremo a extremo,
+incluyendo sesiones nuevas, eventos duplicados y fallos de comunicación.
 
 ---
 

@@ -11,9 +11,10 @@
 // ============================================================
 // 1. CONFIGURACIÓN
 // ============================================================
-const API_URL  = 'http://localhost:3000/api';
-const API_BASE = 'http://localhost:3000';
-const API_ADMIN_BASE = 'http://localhost:3001';
+// pruebas: verificar consumo de URLs desde window.GISSI_CONFIG.
+const API_URL = window.GISSI_CONFIG.API_URL;
+const API_BASE = window.GISSI_CONFIG.API_BASE;
+const API_ADMIN_BASE = window.GISSI_CONFIG.API_ADMIN_BASE;
 const catalogoGrid   = document.getElementById('catalogo-grid');
 const catalogoEstado = document.getElementById('catalogo-estado');
 const filterGroup    = document.getElementById('filter-group');

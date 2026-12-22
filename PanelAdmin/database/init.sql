@@ -3,6 +3,8 @@
 -- Motor: MySQL
 -- ============================================================
 
+DROP DATABASE IF EXISTS gissi_plataforma_db;
+
 -- ============================================================
 -- Paso 1: Creación de la base de datos
 -- ============================================================
@@ -268,20 +270,3 @@ WHERE dp.pedido_id = 1;
 SELECT producto_id, producto_nombre, producto_destacado 
 FROM producto 
 WHERE producto_destacado = TRUE;
-
--- ============================================================
--- Borrar todas las tablas
--- ============================================================
-
-DROP TABLE IF EXISTS inventario_imagen;
-DROP TABLE IF EXISTS producto_imagen;
-DROP TABLE IF EXISTS detalle_pedido;
-DROP TABLE IF EXISTS pedido;
-DROP TABLE IF EXISTS inventario;
-DROP TABLE IF EXISTS producto;
-DROP TABLE IF EXISTS categoria;
-DROP TABLE IF EXISTS talla;
-DROP TABLE IF EXISTS color;
-DROP TABLE IF EXISTS cliente;
-DROP TABLE IF EXISTS usuario;
-DROP TABLE IF EXISTS proveedor;

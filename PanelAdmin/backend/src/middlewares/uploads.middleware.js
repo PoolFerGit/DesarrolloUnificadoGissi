@@ -12,28 +12,15 @@ const carpetaProductos =
         'productos'
     );
 
-
-if (!fs.existsSync(carpetaUploads)) {
-
-    fs.mkdirSync(
-        carpetaUploads,
-        {
-            recursive: true
-        }
+const carpetaExcel =
+    path.resolve(
+        'tmp',
+        'importaciones'
     );
 
-}
 
-
-if (!fs.existsSync(carpetaProductos)) {
-
-    fs.mkdirSync(
-        carpetaProductos,
-        {
-            recursive: true
-        }
-    );
-
+for (const carpeta of [carpetaUploads, carpetaProductos, carpetaExcel]) {
+    fs.mkdirSync(carpeta, { recursive: true });
 }
 
 
@@ -48,7 +35,7 @@ const storageExcel =
 
             callback(
                 null,
-                carpetaUploads
+                carpetaExcel
             );
 
         },

@@ -1,7 +1,8 @@
 (() => {
 
+  // pruebas: verificar POST público y manejo de errores de red de eventos.
   const API_EVENTOS =
-    'http://localhost:3001/api/eventos';
+    `${window.GISSI_CONFIG.API_ADMIN_BASE}/api/eventos`;
 
 
   async function registrarEvento(
@@ -36,7 +37,8 @@
               'application/json'
           },
 
-          body: JSON.stringify(datos)
+          body: JSON.stringify(datos),
+          keepalive: true
         }
       );
 

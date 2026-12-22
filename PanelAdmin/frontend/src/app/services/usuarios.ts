@@ -15,6 +15,8 @@ import {
     UsuarioRegistro
 } from '../models/usuario';
 
+import { environment } from '../../environments/environment';
+
 
 @Injectable({
     providedIn: 'root'
@@ -26,7 +28,8 @@ export class UsuariosService {
 
 
     private apiUrl =
-        'http://localhost:3001/api/usuarios';
+        // pruebas: verificar permisos por rol usando la URL centralizada.
+        `${environment.apiUrl}/usuarios`;
 
 
     obtenerUsuarios(

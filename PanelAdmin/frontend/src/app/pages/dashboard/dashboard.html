@@ -14,6 +14,15 @@
 
         </div>
 
+        <button
+            type="button"
+            class="dashboard-refresh"
+            (click)="cargarDashboard()"
+            [disabled]="cargando"
+        >
+            Actualizar
+        </button>
+
     </div>
 
 

@@ -1,4 +1,6 @@
-CREATE DATABASE IF NOT EXISTS admin_los_pastos
+DROP DATABASE IF EXISTS admin_los_pastos;
+
+CREATE DATABASE admin_los_pastos
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 
@@ -40,6 +42,8 @@ CREATE TABLE usuarios (
 CREATE TABLE datos (
     id_dato INT AUTO_INCREMENT PRIMARY KEY,
     tipo_evento VARCHAR(100) NOT NULL,
+    pagina VARCHAR(100) NOT NULL DEFAULT '',
+    id_producto INT NULL,
     fecha_hora DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 

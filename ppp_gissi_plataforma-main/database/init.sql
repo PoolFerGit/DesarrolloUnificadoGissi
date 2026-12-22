@@ -3,6 +3,8 @@
 -- Motor: MySQL (compatible con 5.7+, 8.0+, MariaDB 10.x+)
 -- ============================================================
 
+DROP DATABASE IF EXISTS gissi_plataforma_db;
+
 -- ============================================================
 -- Paso 1: Creación de la base de datos
 -- ============================================================
@@ -437,22 +439,6 @@ WHERE p.producto_destacado = TRUE
 GROUP BY c.categoria_nombre
 ORDER BY c.categoria_nombre;
 
--- ============================================================
--- Borrar todas las tablas
--- ============================================================
-
-DROP TABLE IF EXISTS inventario_imagen;
-DROP TABLE IF EXISTS producto_imagen;
-DROP TABLE IF EXISTS detalle_pedido;
-DROP TABLE IF EXISTS pedido;
-DROP TABLE IF EXISTS inventario;
-DROP TABLE IF EXISTS producto;
-DROP TABLE IF EXISTS categoria;
-DROP TABLE IF EXISTS talla;
-DROP TABLE IF EXISTS color;
-DROP TABLE IF EXISTS cliente;
-DROP TABLE IF EXISTS usuario;
-DROP TABLE IF EXISTS proveedor;
 
 -- ============================================================
 -- Sentencias para realizar pruebas

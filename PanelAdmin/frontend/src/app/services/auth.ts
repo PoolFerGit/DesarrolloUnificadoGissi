@@ -12,6 +12,8 @@ import {
     Router
 } from '@angular/router';
 
+import { environment } from '../../environments/environment';
+
 import {
     Observable
 } from 'rxjs';
@@ -47,7 +49,8 @@ export class AuthService {
 
 
     private apiUrl =
-        'http://localhost:3001/api/auth';
+        // pruebas: verificar autenticación Google/JWT usando la URL centralizada.
+        `${environment.apiUrl}/auth`;
 
 
     private usuario =

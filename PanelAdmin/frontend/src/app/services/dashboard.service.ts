@@ -5,6 +5,7 @@ import {
 import {
   HttpClient
 } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
 
 @Injectable({
@@ -14,7 +15,8 @@ export class DashboardService {
 
 
   private apiUrl =
-    'http://localhost:3001/api';
+    // pruebas: verificar Dashboard contra environment.apiUrl y el backend local.
+    environment.apiUrl;
 
 
   constructor(

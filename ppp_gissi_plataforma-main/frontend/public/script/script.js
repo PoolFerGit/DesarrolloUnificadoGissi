@@ -161,6 +161,10 @@ const registrarVisitaSitio = async () => {
     return;
   }
 
+  if (window.gissiVisitaEnCurso) {
+    return window.gissiVisitaEnCurso;
+  }
+
 
   if (
     !window.GissiEventos
@@ -173,11 +177,14 @@ const registrarVisitaSitio = async () => {
   }
 
 
-  const registrada =
-    await window.GissiEventos.registrar(
+  window.gissiVisitaEnCurso =
+    window.GissiEventos.registrar(
       'VISITA_SITIO',
       obtenerPaginaActual()
     );
+
+  const registrada = await window.gissiVisitaEnCurso;
+  window.gissiVisitaEnCurso = null;
 
 
   if (registrada) {

@@ -6,6 +6,7 @@ require('dotenv').config();
 
 // Middlewares de error personalizados
 const { notFound, errorHandler } = require('./middlewares/errorHandler');
+const autenticarAdmin = require('./middlewares/authAdmin');
 
 const app = express();
 
@@ -58,7 +59,7 @@ app.use('/api/productos', require('./routes/productoRoutes'));
 app.use('/api/categorias', require('./routes/categoriaRoutes'));
 app.use('/api/tallas', require('./routes/tallaRoutes'));
 app.use('/api/colores', require('./routes/colorRoutes'));
-app.use('/api/clientes', require('./routes/clienteRoutes'));
+app.use('/api/clientes', autenticarAdmin, require('./routes/clienteRoutes'));
 
 // Ruta raíz enriquecida
 app.get('/', (req, res) => {

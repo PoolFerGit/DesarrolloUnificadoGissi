@@ -1,6 +1,7 @@
 import {registrarEvento, consultarEventos} from '../services/eventos.service.js';
 
 import ApiError from '../utils/ApiError.js';
+import {existeProductoCatalogo} from '../services/catalogo.service.js';
 
 
 const TIPOS_EVENTO_PERMITIDOS = [
@@ -107,6 +108,14 @@ export const crearEvento = async (
                 'El evento VER_PRODUCTO requiere un producto.'
             );
 
+        }
+
+        if (idProducto !== null) {
+            const existe = await existeProductoCatalogo(idProducto);
+            if (!existe) {
+                // pruebas: verificar 404 para id_producto inexistente.
+                throw new ApiError(404, 'El producto indicado no existe.');
+            }
         }
 
 

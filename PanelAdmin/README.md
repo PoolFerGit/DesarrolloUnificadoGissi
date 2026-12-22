@@ -10,11 +10,22 @@ El sistema incorpora autenticación mediante Google Identity Services. Después 
 
 ## Estado del proyecto
 
-El proyecto se encuentra en etapa de desarrollo e integración.
+Versión local funcional en consolidación. Productos, carga masiva Excel, imágenes,
+categorías, usuarios, autenticación Google/JWT, roles y control de acceso están
+implementados. El Dashboard consulta indicadores reales de las bases
+`admin_los_pastos` y `gissi_plataforma_db`; incluye Chart.js y el registro/consulta
+de eventos está integrado con Gissi.
 
-Actualmente se encuentran implementadas las principales funcionalidades relacionadas con productos, carga masiva mediante Excel, imágenes, usuarios administrativos, autenticación, roles y control de acceso.
+| Área | Estado |
+|---|---|
+| Dashboard e indicadores reales | Implementado; requiere validación manual final |
+| Registro y consulta de eventos | Implementado; requiere validación de abuso y productos inexistentes |
+| Integración Gissi | Implementada; requiere recorrido extremo a extremo |
+| Excel e imágenes | Implementados; requieren pruebas negativas completas |
+| Roles y autorización backend | Implementados; requieren validación por rol |
 
-El Dashboard dispone de su estructura visual inicial. La conexión de sus indicadores con información real y el registro de eventos forman parte de las siguientes etapas de desarrollo.
+**Pendiente de pruebas:** flujo limpio desde cero, respuestas vacías, fallos de
+conexión, límites de eventos y destrucción/actualización de Chart.js.
 
 ## Tecnologías utilizadas
 
